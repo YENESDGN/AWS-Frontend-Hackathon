@@ -9,10 +9,11 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "boundaries": "depcruise src",
-    "check": "npm run lint && npm run typecheck && npm run boundaries && npm run duplicates",
+    "check": "npm run lint && npm run typecheck && npm run boundaries && npm run duplicates && npm test",
     "graph": "mkdir -p docs && depcruise src --include-only \"^src\" --collapse \"^src/(app|modules/[^/]+|shared/[^/]+)\" --output-type mermaid --output-to docs/module-graph.mmd",
     "duplicates": "jscpd src --exit-code",
-    "duplicates:similar": "jscpd src --similarity --min-tokens 40 --min-lines 4"
+    "duplicates:similar": "jscpd src --similarity --min-tokens 40 --min-lines 4",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/test-alias.mjs --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "next": "16.5.1",

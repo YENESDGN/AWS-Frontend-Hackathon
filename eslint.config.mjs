@@ -19,6 +19,50 @@ const yerindeDegistirme = [
   },
 ];
 
+// Desene uyan Tailwind sınıfını içeren her metni seçer.
+const sinif = (desen) =>
+  `:matches(Literal[value=/${desen}/], TemplateElement[value.raw=/${desen}/])`;
+
+const responsive = [
+  {
+    selector: sinif(String.raw`(^|[\s:])((min-|max-)?h|(min-|max-)?w)-screen(\s|$)`),
+    message: "Mobil tarayıcıda taşar. Yükseklikte min-h-dvh, genişlikte w-full kullan.",
+  },
+  {
+    selector: sinif(
+      String.raw`^(?!.*max-w-full).*(^|\s)(w|min-w|basis|size)-(\[(\d{3,}(\.\d+)?px|\d{2,}(\.\d+)?rem)\]|7[3-9]|[89]\d|\d{3,})(\s|$)`,
+    ),
+    message: "Telefonda taşar. w-full max-w-* kullan veya sabit genişliği md: / lg: ile ver.",
+  },
+  {
+    selector: sinif(String.raw`(^|\s)@?max-(sm|md|lg|xl|2xl|\[[^\]]+\]):`),
+    message: "Önce mobil yazılır: öneksiz sınıf telefon içindir, büyük ekranı md: ve lg: ile ekle.",
+  },
+  {
+    selector: sinif(String.raw`(^|\s)((sm|xl|2xl)|min-\[[^\]]+\]):`),
+    message: "Yalnızca md: ve lg: kırılımları kullanılır. Ara boyutlar için clamp() veya @container.",
+  },
+  {
+    selector: sinif(
+      String.raw`^(?!(?=.*focus)(?=.*pointer-coarse:)).*hover:(opacity-100|visible|block|flex|grid|inline)`,
+    ),
+    message:
+      "Yalnızca hover'da görünen içeriğe dokunmatik ve klavyeyle ulaşılamaz. focus-* ve pointer-coarse: karşılığını da ekle.",
+  },
+  {
+    selector: ":matches(FunctionDeclaration, VariableDeclarator)[id.name=/^(Mobile|Desktop)[A-Z]/]",
+    message: "Mobil ve masaüstü için ikiz bileşen yazılmaz. Tek bileşenin düzenini CSS değiştirir.",
+  },
+  {
+    selector: "MemberExpression[property.name=/^(innerWidth|outerWidth)$/]",
+    message: "Ekran genişliği JavaScript ile ölçülmez. md:, lg: veya @container kullan.",
+  },
+  {
+    selector: "CallExpression[callee.property.name='matchMedia'] > Literal[value=/width/]",
+    message: "Ekran genişliği JavaScript ile ölçülmez. md:, lg: veya @container kullan.",
+  },
+];
+
 const modelSafligi = [
   {
     selector:
@@ -52,7 +96,7 @@ const eslintConfig = defineConfig([
     files: ["src/**/*.{ts,tsx}"],
     rules: {
       ...a11y.flatConfigs.strict.rules,
-      "no-restricted-syntax": ["error", ...yerindeDegistirme],
+      "no-restricted-syntax": ["error", ...yerindeDegistirme, ...responsive],
     },
   },
   {

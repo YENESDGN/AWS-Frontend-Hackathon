@@ -48,7 +48,7 @@ module.exports = {
       to: {
         path: [
           "(^|node_modules/)(@types/)?(react|react-dom|next)(/|$)",
-          "^src/modules/[^/]+/(ui/|server\\.ts$)",
+          "^src/modules/[^/]+/(ui/|hooks/|server\\.ts$)",
           "^src/shared/(ui|motion)/",
         ],
       },

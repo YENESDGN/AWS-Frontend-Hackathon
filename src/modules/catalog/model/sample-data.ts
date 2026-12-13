@@ -1,0 +1,48 @@
+import type { Artist, Song } from "./types";
+
+// Every artist, song and number here is fictional sample data. The UI must say so.
+export const artists: readonly Artist[] = [
+  { id: "gece-vardiyasi", name: "Gece Vardiyası Üçlüsü", kind: "band", genre: "jazz", cityId: "ankara", bio: "Mesai bitince çalmaya başlayan piyano, kontrbas ve davul.", isIndependent: true, monthlyListeners: 1840 },
+  { id: "nil-frekans", name: "Nil Frekans", kind: "solo", genre: "jazz", cityId: "istanbul", bio: "Saksofonla şehir gürültüsünün arasını dolduruyor.", isIndependent: true, monthlyListeners: 920 },
+  { id: "pasli-anten", name: "Paslı Anten", kind: "band", genre: "rock", cityId: "elazig", bio: "Garajdan çıkmış, hâlâ garaj gibi duyulan dörtlü.", isIndependent: true, monthlyListeners: 2310 },
+  { id: "kor-nokta", name: "Kör Nokta Kulübü", kind: "band", genre: "rock", cityId: "izmir", bio: "Kalabalık nakaratlar, kısa şarkılar.", isIndependent: false, monthlyListeners: 48200 },
+  { id: "sifir-kelvin", name: "Sıfır Kelvin Bahçesi", kind: "band", genre: "electronic", cityId: "istanbul", bio: "Modüler synth ve bitki kayıtları.", isIndependent: true, monthlyListeners: 3150 },
+  { id: "derya-voltaj", name: "Derya Voltaj", kind: "solo", genre: "electronic", cityId: "antalya", bio: "Sahil gecelerinden yavaş tempolu setler.", isIndependent: false, monthlyListeners: 36700 },
+  { id: "mira-arse", name: "Mira Arşe", kind: "solo", genre: "classical", cityId: "eskisehir", bio: "Tek keman, bir kilise yankısı, bol sessizlik.", isIndependent: true, monthlyListeners: 640 },
+  { id: "cam-oda", name: "Cam Oda Dörtlüsü", kind: "band", genre: "classical", cityId: "ankara", bio: "Yaylı dörtlüsü için yeni yazılmış eserler.", isIndependent: true, monthlyListeners: 1270 },
+  { id: "yarim-pazar", name: "Yarım Kalan Pazar", kind: "band", genre: "indie", cityId: "istanbul", bio: "Pazar akşamı hissini şarkıya çeviriyorlar.", isIndependent: true, monthlyListeners: 5480 },
+  { id: "tuna-yelkovan", name: "Tuna Yelkovan", kind: "solo", genre: "indie", cityId: "bursa", bio: "Yatak odasında kayıt, tek gitar, iki ses.", isIndependent: true, monthlyListeners: 780 },
+  { id: "kuzey-kafiye", name: "Kuzey Kafiye", kind: "solo", genre: "rap", cityId: "trabzon", bio: "Yağmur ritminde uzun dizeler.", isIndependent: true, monthlyListeners: 4120 },
+  { id: "dicle-hece", name: "Dicle Hece", kind: "solo", genre: "rap", cityId: "diyarbakir", bio: "İki dilde, tek nefeste.", isIndependent: true, monthlyListeners: 2960 },
+  { id: "kul-takvimi", name: "Kül Takvimi", kind: "band", genre: "metal", cityId: "izmir", bio: "Ağır, yavaş ve sabırlı.", isIndependent: true, monthlyListeners: 1990 },
+  { id: "demir-mevsim", name: "Demir Mevsim", kind: "band", genre: "metal", cityId: "malatya", bio: "Bağlama riffleriyle hızlı metal.", isIndependent: true, monthlyListeners: 1430 },
+  { id: "fosfor-defteri", name: "Fosfor Defteri", kind: "solo", genre: "experimental", cityId: "istanbul", bio: "Bozuk radyolardan besteler.", isIndependent: true, monthlyListeners: 410 },
+  { id: "teyp-arkeolojisi", name: "Teyp Arkeolojisi", kind: "band", genre: "experimental", cityId: "ankara", bio: "Bit pazarından kasetler, yeniden kurgulanmış.", isIndependent: true, monthlyListeners: 560 },
+];
+
+export const songs: readonly Song[] = [
+  { id: "son-servis", title: "Son Servis", artistId: "gece-vardiyasi", genre: "jazz", releasedOn: "2026-10-09", audioSrc: null },
+  { id: "bos-peron", title: "Boş Peron", artistId: "gece-vardiyasi", genre: "jazz", releasedOn: "2025-03-14", audioSrc: null },
+  { id: "kopru-alti", title: "Köprü Altı", artistId: "nil-frekans", genre: "jazz", releasedOn: "2026-11-20", audioSrc: null },
+  { id: "cati-kati", title: "Çatı Katı", artistId: "pasli-anten", genre: "rock", releasedOn: "2026-09-04", audioSrc: null },
+  { id: "kontak", title: "Kontak", artistId: "pasli-anten", genre: "rock", releasedOn: "2025-12-05", audioSrc: null },
+  { id: "herkes-burada", title: "Herkes Burada", artistId: "kor-nokta", genre: "rock", releasedOn: "2026-06-12", audioSrc: null },
+  { id: "fotosentez", title: "Fotosentez", artistId: "sifir-kelvin", genre: "electronic", releasedOn: "2026-11-06", audioSrc: null },
+  { id: "kok-sistemi", title: "Kök Sistemi", artistId: "sifir-kelvin", genre: "electronic", releasedOn: "2025-08-22", audioSrc: null },
+  { id: "gel-git", title: "Gelgit", artistId: "derya-voltaj", genre: "electronic", releasedOn: "2026-07-17", audioSrc: null },
+  { id: "tek-yay", title: "Tek Yay İçin", artistId: "mira-arse", genre: "classical", releasedOn: "2026-04-03", audioSrc: null },
+  { id: "kar-notasi", title: "Kar Notası", artistId: "mira-arse", genre: "classical", releasedOn: "2026-12-04", audioSrc: null },
+  { id: "dort-pencere", title: "Dört Pencere", artistId: "cam-oda", genre: "classical", releasedOn: "2025-10-31", audioSrc: null },
+  { id: "pazartesi-yok", title: "Pazartesi Yok", artistId: "yarim-pazar", genre: "indie", releasedOn: "2026-08-28", audioSrc: null },
+  { id: "balkon", title: "Balkon", artistId: "yarim-pazar", genre: "indie", releasedOn: "2025-05-16", audioSrc: null },
+  { id: "on-ikiye-bes", title: "On İkiye Beş", artistId: "tuna-yelkovan", genre: "indie", releasedOn: "2026-10-23", audioSrc: null },
+  { id: "yagmur-mesaisi", title: "Yağmur Mesaisi", artistId: "kuzey-kafiye", genre: "rap", releasedOn: "2026-11-27", audioSrc: null },
+  { id: "dalgakiran", title: "Dalgakıran", artistId: "kuzey-kafiye", genre: "rap", releasedOn: "2025-09-19", audioSrc: null },
+  { id: "iki-kiyi", title: "İki Kıyı", artistId: "dicle-hece", genre: "rap", releasedOn: "2026-05-08", audioSrc: null },
+  { id: "sabir-tasi", title: "Sabır Taşı", artistId: "kul-takvimi", genre: "metal", releasedOn: "2026-03-20", audioSrc: null },
+  { id: "yedinci-kat", title: "Yedinci Kat", artistId: "kul-takvimi", genre: "metal", releasedOn: "2026-10-30", audioSrc: null },
+  { id: "kayisi-firtinasi", title: "Kayısı Fırtınası", artistId: "demir-mevsim", genre: "metal", releasedOn: "2026-06-26", audioSrc: null },
+  { id: "87-5", title: "87.5", artistId: "fosfor-defteri", genre: "experimental", releasedOn: "2026-11-13", audioSrc: null },
+  { id: "parazit-ninni", title: "Parazit Ninni", artistId: "fosfor-defteri", genre: "experimental", releasedOn: "2025-11-07", audioSrc: null },
+  { id: "b-yuzu", title: "B Yüzü", artistId: "teyp-arkeolojisi", genre: "experimental", releasedOn: "2026-02-13", audioSrc: null },
+];

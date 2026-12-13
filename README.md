@@ -9,13 +9,14 @@ Node.js 22 veya üzeri gerekir.
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run check    # lint, tip kontrolü, modül sınırları ve kod tekrarı
+npm test         # saf fonksiyonların testleri
+npm run check    # lint, tip kontrolü, modül sınırları, kod tekrarı ve testler
 npm run build
 ```
 
 ## Mimari
 
-Tek uygulama, tek deploy. Kod ise birbirinden bağımsız modüllere bölünür.
+Tek uygulama, tek deploy. Kod ise birbirinden bağımsız modüllere bölünür. Seçimlerin nedenleri [docs/KARARLAR.md](docs/KARARLAR.md) dosyasındadır.
 
 ```
 src/
@@ -24,8 +25,11 @@ src/
     <modül>/
       index.ts    Modülün ön kapısı. Dışarıya açılan her şey buradan çıkar.
       ui/         Bileşenler
+      hooks/      Saf fonksiyonları React'e ve tarayıcıya bağlar
       model/      Tipler, state ve iş kuralları (gerektiğinde)
   shared/         Modüllerin ortak kullandığı, hiçbir modülü tanımayan kod
+    music/        Tür, şehir, enstrüman ve hedef listeleri
+    lib/          LocalStorage ve koleksiyon yardımcıları
     motion/       Animasyonların amaç, süre ve easing tanımları
 ```
 
@@ -48,6 +52,23 @@ Bu kurallar [.dependency-cruiser.cjs](.dependency-cruiser.cjs) içinde tanımlı
 
 Modülün sunucu kodu olursa ayrı bir kapıdan, `server.ts` dosyasından çıkar. Böylece sunucu kodu tarayıcı paketine karışmaz.
 
+### Arayüzün kullanacağı kapılar
+
+Bileşenler hesap yapmaz ve LocalStorage'a dokunmaz, bu hook'ları çağırır:
+
+| Hook | Verdiği |
+|---|---|
+| `useProfile()` | `profile`, `submitDraft(cevaplar)`, `startDemo()`, `resetProfile()` |
+| `useLibrary()` | `savedSongIds`, `followedArtistIds`, `toggleSaved(id)`, `toggleFollowed(id)` |
+| `useDailySpin()` | `status` (`loading`, `ready`, `empty`, `completed`), `history`, `spin()`, `skipToNextDay()` |
+| `useMatches()` | `matches` (skora göre sıralı, gerekçeli), `requestedIds`, `toggleRequest(id)` |
+
+`catalog` hook değil veri ve fonksiyon verir: `artists`, `songs`, `filterArtists`, `undergroundRadar`, `newReleases`.
+
+- `isReady` yanlışken veya `status` `loading` iken iskelet gösterilir, çünkü sunucu kullanıcının kayıtlarını bilmez.
+- Kaydeden fonksiyonlar tarayıcı kaydı reddederse `false` döndürür.
+- Sanatçılar, şarkılar ve kişiler kurgusal örnek veridir, arayüzde belirtilir.
+
 ### Kod ilkeleri
 
 **Fonksiyonel programlama**
@@ -63,6 +84,16 @@ Modülün sunucu kodu olursa ayrı bir kapıdan, `server.ts` dosyasından çıka
 - Bir modüle ait iş kuralı `shared`'a taşınmaz, ihtiyaç duyan onu modülün `index.ts` dosyasından alır.
 - Yalnızca görünüşü benzeyen, farklı nedenlerle değişecek kodlar birleştirilmez.
 
+**Responsive**
+
+- Önce mobil yazılır. Öneksiz sınıf telefondur, `md:` (768 px) ve `lg:` (1024 px) üzerine ekler. Başka kırılım kullanılmaz, ara boyutlarda `clamp()` ile akıcı büyür.
+- Sayfa ekrana, modül içindeki bileşen kabına (`@container`) göre düzenlenir.
+- Sabit genişlik yerine `w-full max-w-*` kullanılır. 320 pikselde bile yatay kaydırma çıkmaz.
+- Tam ekran yükseklik için `min-h-dvh` kullanılır.
+- Her işlev dokunma, fare ve klavyeyle çalışır. Dokunma alanı en az 44 pikseldir (`min-h-11`).
+- Mobil ve masaüstü için ayrı bileşen yazılmaz, düzeni CSS değiştirir.
+- Her ekran 360, 768 ve 1280 pikselde gözle kontrol edilir.
+
 **Denetim**
 
 `npm run check` ve CI şunları hata sayar:
@@ -71,8 +102,10 @@ Modülün sunucu kodu olursa ayrı bir kapıdan, `server.ts` dosyasından çıka
 |---|---|
 | ESLint | `model/` içinde yan etki, yerinde değişen veri ve sınıf; tüm kodda `sort`/`splice` ve modül seviyesinde `let` |
 | ESLint (`jsx-a11y`) | Erişilebilirlik hataları: klavyeyle kullanılamayan öğe, alternatif metni olmayan görsel |
+| ESLint (responsive) | `h-screen`, telefonda taşan sabit genişlik, `md:` ve `lg:` dışındaki kırılımlar, yalnızca hover'da görünen içerik, `MobileX`/`DesktopX` ikizleri, ekran genişliğini JavaScript ile ölçme |
 | dependency-cruiser | `model/` içinden React, Next.js veya arayüz import'u; modül sınırı ihlalleri |
 | jscpd | Birebir kopyalanmış kod blokları |
+| Node test | `model/` ve `shared/lib` içindeki fonksiyonların yanlış sonuç vermesi |
 
 `npm run duplicates:similar`, adları farklı ama yapısı aynı fonksiyonları da listeler. Sonucu hata değil, inceleme önerisidir.
 
