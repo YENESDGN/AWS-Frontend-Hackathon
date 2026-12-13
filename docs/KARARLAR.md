@@ -26,6 +26,7 @@ Neyi neden seçtiğimizin kaydı. Kurallar [README](../README.md), güncel durum
 | Arayüz şimdilik sade tutulur, görsel iş mantık oturunca ele alınır | Ekip istedi |
 | Düet sayımı ses dosyasının içindedir, ekran oynatma saatini izler | Sayım, akor ve partisyon tek saate bağlı kalır, duraklatınca kaymaz |
 | Her düette bir vokal rolü, sözler ekranda okunur ve bu demo için yazılmıştır. Sese insan sesi eklenmez | Ekip vokal istedi, vokali kullanıcı canlı söyler |
+| Günün Plağı ayrı sayfadır, şarkının 8–16. saniyesini çalar, Spotify ve YouTube Music arama sayfasına yönlendirir | Ekip istedi. Şarkılar kurgusal, gerçek dinlenme verisi ve parça bağlantısı yok |
 | Faz faz ilerleme, her faz sonunda değerlendirme | Paradigmalardan sapma erken görülür |
 | Duets: iki kişi aynı anda canlı çalar, backtrack ve partisyon ayrı iki dosyadır | Ekip böyle tanımladı. Birleşik kayıt yok. Önce backtrack yapılır |
 | Modüller: `landing`, `catalog`, `profile`, `daily-spin`, `match`, `player`, `band-finder`, `duet`, `community` | `catalog` sanatçı, şarkı ve Discover'ı; `profile` tercih, kayıt ve takibi tutar |

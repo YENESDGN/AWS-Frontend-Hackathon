@@ -9,11 +9,19 @@ export const createAudioController = (dispatch: (event: PlaybackEvent) => void) 
   let resumeTimer: number | undefined;
   let clock: number | undefined;
   let trackId: string | undefined;
+  let clip: Track["clip"];
 
   const element = (): HTMLAudioElement => {
     if (audio) return audio;
     const next = new Audio();
-    const progress = () => dispatch({ type: "progress", time: next.currentTime, duration: next.duration });
+    const progress = () => {
+      // At the end of a clip, stop and rewind, so "play" repeats just the clip.
+      if (clip && next.currentTime >= clip.end) {
+        next.pause();
+        next.currentTime = clip.start;
+      }
+      dispatch({ type: "progress", time: next.currentTime, duration: next.duration });
+    };
     // "timeupdate" fires only about four times a second, too coarse to follow beats.
     next.addEventListener("playing", () => {
       window.clearInterval(clock);
@@ -57,7 +65,8 @@ export const createAudioController = (dispatch: (event: PlaybackEvent) => void) 
       forgetResume();
       trackId = track.id;
       dispatch({ type: "load", track });
-      element().src = track.src;
+      clip = track.clip;
+      element().src = clip ? `${track.src}#t=${clip.start}` : track.src;
       resume();
     },
     toggle: () => {

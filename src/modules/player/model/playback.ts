@@ -6,6 +6,8 @@ export type Track = Readonly<{
   src: string;
   /** The page playing it has its own controls, so the mini player stays hidden. */
   hasOwnControls?: boolean;
+  /** Play only this part, in seconds. */
+  clip?: Readonly<{ start: number; end: number }>;
 }>;
 
 export type Playback = Readonly<{

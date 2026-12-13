@@ -3,6 +3,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { noteFrequency, TUNES } from "../src/modules/catalog/model/radio-tunes.ts";
+import { HIGHLIGHT } from "../src/modules/catalog/model/highlight.ts";
 import { chordNotes } from "../src/modules/duet/model/chords.ts";
 import { duets } from "../src/modules/duet/model/duets.ts";
 
@@ -37,16 +38,17 @@ const LOOP_SECONDS = 20;
 
 const loopNotes = ({ wave, step, lead, bass }) => {
   const bar = step * lead.length;
-  return Array.from({ length: Math.ceil(LOOP_SECONDS / bar) }, (_, pass) => {
-    // Every other pass goes an octave up, so the loop does not feel stuck.
-    const lift = pass % 4 === 2 ? 12 : 0;
-    return [
-      ...lead.flatMap((midi, i) =>
-        midi === null ? [] : [{ wave, midi: midi + lift, at: pass * bar + i * step, length: step * 1.8, volume: 0.3 }],
-      ),
-      ...bass.map((midi, i) => ({ wave: "triangle", midi, at: pass * bar + i * step * 4, length: step * 4, volume: 0.45 })),
-    ];
-  }).flat();
+  const notes = Array.from({ length: Math.ceil(LOOP_SECONDS / bar) }, (_, pass) => [
+    ...lead.flatMap((midi, i) =>
+      midi === null ? [] : [{ wave, midi, at: pass * bar + i * step, length: step * 1.8, volume: 0.25 }],
+    ),
+    ...bass.map((midi, i) => ({ wave: "triangle", midi, at: pass * bar + i * step * 4, length: step * 4, volume: 0.4 })),
+  ]).flat();
+  // The chorus: the same notes doubled an octave up, so the highlight is audible.
+  const chorus = notes
+    .filter(({ at }) => at >= HIGHLIGHT.start && at < HIGHLIGHT.end)
+    .map((note) => ({ ...note, midi: note.midi + 12, volume: note.volume * 0.8 }));
+  return [...notes, ...chorus];
 };
 
 // Timing matches src/modules/duet/model/timeline.ts: a count-in bar, then 4 beats per bar.

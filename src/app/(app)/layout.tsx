@@ -3,6 +3,7 @@ import { AppHeader } from "@/shared/ui/app-header";
 // Only finished pages are listed. Add a line here when a page ships.
 const NAV_ITEMS = [
   { href: "/kesfet", label: "Keşfet" },
+  { href: "/gunun-plagi", label: "Günün Plağı" },
   { href: "/grup-bul", label: "Grup Bul" },
   { href: "/duet", label: "Düet" },
   { href: "/topluluklar", label: "Topluluklar" },
