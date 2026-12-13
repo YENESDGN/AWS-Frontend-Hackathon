@@ -62,6 +62,7 @@ Bileşenler hesap yapmaz ve LocalStorage'a dokunmaz, bu hook'ları çağırır:
 | `useLibrary()` | `savedSongIds`, `followedArtistIds`, `toggleSaved(id)`, `toggleFollowed(id)` |
 | `useDailySpin()` | `status` (`loading`, `ready`, `empty`, `completed`), `history`, `spin()`, `skipToNextDay()` |
 | `useMatches()` | `matches` (skora göre sıralı, gerekçeli), `requestedIds`, `toggleRequest(id)` |
+| `usePlayer()` | `playback`, `play(track)`, `seek(saniye)`, `interrupt(ms)`, `close()` |
 
 `catalog` hook değil veri ve fonksiyon verir: `artists`, `songs`, `filterArtists`, `undergroundRadar`, `newReleases`.
 
@@ -120,5 +121,6 @@ Bileşenler süre veya easing yazmaz, animasyonun amacını belirtir:
 | `intent-feedback` | Geri bildirim: dokunuşun algılandı | Hover, basma |
 | `intent-guidance` | Yönlendirme: sıradaki önemli şey burada | İçeriğin belirmesi |
 | `intent-continuity` | Süreklilik: bu hâlâ aynı nesne | Sayfa geçişi |
+| `intent-state` | Durum: şu an çalışıyor | Çalan plağın dönüşü (`animate-record` ile) |
 
 Kullanım: `className="transition-colors intent-feedback"`. Hareket azaltma tercihi açık olan kullanıcılarda süreler otomatik olarak sıfıra yakın değere iner.

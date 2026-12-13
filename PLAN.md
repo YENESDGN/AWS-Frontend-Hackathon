@@ -140,9 +140,9 @@ Değerlendirme üç satırla biter: ne çalışıyor, ne eksik kaldı, sonraki f
 
 | Faz | Sonuç | Eksik kalan veya değişen |
 |---|---|---|
-| 0 | Kısmen (Faz 1 için) | Token'lar, yazı tipi, düğme, seçim alanı, plak, menü hazır. `intent-state` Faz 2'ye kaldı. AWS yayını denenmedi |
+| 0 | Tamam | Token'lar, yazı tipi, düğme, seçim alanı, plak, menü, `intent-state` hazır. AWS yayını denenmedi |
 | 1 | Tamam | `/kesfet`: ortada sürüklenen radyo düğmeli ve sesli frekans ayarı, arama, şehir, karışık akış, kaydet ve takip. Değişen: sanatçı ve şarkılar tek rastgele akışta, radar ve yeni çıkanlar sıralama seçeneği. Tarayıcıda 320-1280 piksel denendi |
-| 2 | Başlamadı | |
+| 2 | Tamam | Mini oynatıcı, `Dinle` düğmeleri, türe göre 20 sn demo döngüleri (`npm run audio`), `intent-state`. Şarkı çalarken frekans ayarlanırsa şarkı durur ve sonra devam eder. Ses kulakla ve gerçek telefonda denenmedi |
 | 3 | Başlamadı | |
 | 4 | Başlamadı | |
 | 5 | Başlamadı | |

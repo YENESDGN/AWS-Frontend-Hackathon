@@ -57,8 +57,8 @@ export const createRadio = () => {
     tone.frequency.setTargetAtTime(900 + position * 350, context.currentTime, 0.03);
   };
 
-  /** A short burst of static, then the station's jingle. */
-  const playStation = ({ wave, step, lead, bass }: Tune) => {
+  /** A short burst of static, then the station's jingle. Returns its length in seconds. */
+  const playStation = ({ wave, step, lead, bass }: Tune): number => {
     const { context, hiss } = open();
     const now = context.currentTime;
     stopTune();
@@ -78,6 +78,7 @@ export const createRadio = () => {
     for (const [index, midi] of bass.entries()) {
       playNote(music, { type: "triangle", midi, at: start + index * step * 4, length: step * 4, volume: 0.14 });
     }
+    return start - now + lead.length * step;
   };
 
   const dispose = () => {

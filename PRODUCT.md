@@ -33,7 +33,7 @@ Açık karar: konuyla birlikte belirlenecek.
 - Açık karar: hangi AWS barındırma servisinin kullanılacağı.
 - Arayüz dili Türkçe (`src/app/layout.tsx`, `lang="tr"`).
 - Kod tabanı: Next.js 16, React 19, Tailwind CSS 4. Katman yönü `app -> modules -> shared`; sınırlar `npm run boundaries` ile denetlenir.
-- Hareket yalnızca üç amaçla kullanılır: geri bildirim, yönlendirme, süreklilik. Bu üçüne uymayan animasyon eklenmez (`src/shared/motion/motion.css`).
+- Hareket yalnızca dört amaçla kullanılır: geri bildirim, yönlendirme, süreklilik, durum. Bu dördüne uymayan animasyon eklenmez (`src/shared/motion/motion.css`).
 
 ## Evidence on Hand
 

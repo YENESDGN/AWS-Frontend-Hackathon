@@ -13,12 +13,23 @@ const MUTED: StoredValue<boolean> = {
   isValid: (value): value is boolean => typeof value === "boolean",
 };
 
-export function useRadioSound() {
+export type RadioLink = Readonly<{
+  /** A song has priority: the radio goes quiet when one starts. */
+  isSongPlaying: boolean;
+  /** Called with how long the radio will sound, so a song can make room. */
+  onSound: (ms: number) => void;
+}>;
+
+export function useRadioSound({ isSongPlaying, onSound }: RadioLink) {
   const [radio] = useState(createRadio);
   const { value: isMuted, update } = useStoredValue(MUTED);
 
   // Also runs when Next.js hides the page, so the radio never plays on another route.
   useEffect(() => radio.dispose, [radio]);
+
+  useEffect(() => {
+    if (isSongPlaying) radio.silence();
+  }, [isSongPlaying, radio]);
 
   return {
     isMuted,
@@ -27,10 +38,12 @@ export function useRadioSound() {
       update((muted) => !muted);
     },
     hiss: (level: number, position: number) => {
-      if (!isMuted) radio.setStatic(level, position);
+      if (isMuted) return;
+      onSound(2500);
+      radio.setStatic(level, position);
     },
     play: (genre: GenreId | undefined) => {
-      if (!isMuted) radio.playStation(TUNES[genre ?? "all"]);
+      if (!isMuted) onSound(radio.playStation(TUNES[genre ?? "all"]) * 1000);
     },
   };
 }

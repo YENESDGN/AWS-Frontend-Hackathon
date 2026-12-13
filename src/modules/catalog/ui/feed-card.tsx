@@ -1,4 +1,4 @@
-import { Check, Heart, Plus } from "lucide-react";
+import { Check, Heart, Pause, Play, Plus } from "lucide-react";
 import { CITIES, GENRES, labelOf, type GenreId } from "@/shared/music/vocabulary";
 import { Button } from "@/shared/ui/button";
 import { Vinyl } from "@/shared/ui/vinyl";
@@ -23,10 +23,13 @@ type FeedCardProps = Readonly<{
   isActive: boolean;
   disabled: boolean;
   onToggle: () => void;
+  /** Absent for profiles and for songs without audio. */
+  onPlay?: () => void;
+  isPlaying: boolean;
 }>;
 
 /** Profiles and songs share one look, so the mixed feed reads as one list. */
-export function FeedCard({ item, isActive, disabled, onToggle }: FeedCardProps) {
+export function FeedCard({ item, isActive, disabled, onToggle, onPlay, isPlaying }: FeedCardProps) {
   const { artist } = item;
   const isSong = item.kind === "song";
   const title = isSong ? item.song.title : artist.name;
@@ -36,7 +39,10 @@ export function FeedCard({ item, isActive, disabled, onToggle }: FeedCardProps) 
 
   return (
     <li className="flex gap-3 rounded-xl border border-ink/15 bg-panel p-3">
-      <Vinyl className="size-16" labelClassName={LABEL_COLORS[genre]} />
+      <Vinyl
+        className={`size-16 ${isPlaying ? "animate-record intent-state" : ""}`}
+        labelClassName={LABEL_COLORS[genre]}
+      />
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
         <h2 className="font-display text-lg leading-snug font-semibold wrap-anywhere">{title}</h2>
         <p className="text-sm text-muted">
@@ -52,16 +58,23 @@ export function FeedCard({ item, isActive, disabled, onToggle }: FeedCardProps) 
         {!isSong && (
           <p className="text-sm text-muted">{artist.monthlyListeners.toLocaleString("tr-TR")} aylık dinleyici</p>
         )}
-        <Button
-          className="mt-1"
-          aria-pressed={isActive}
-          aria-label={`${title}: ${action}`}
-          disabled={disabled}
-          onClick={onToggle}
-        >
-          <Icon size={16} className={isSong && isActive ? "fill-current" : ""} />
-          {action}
-        </Button>
+        <div className="mt-1 flex flex-wrap gap-2">
+          {onPlay && (
+            <Button variant="solid" aria-label={`${title}: ${isPlaying ? "Duraklat" : "Dinle"}`} onClick={onPlay}>
+              {isPlaying ? <Pause size={16} /> : <Play size={16} />}
+              {isPlaying ? "Duraklat" : "Dinle"}
+            </Button>
+          )}
+          <Button
+            aria-pressed={isActive}
+            aria-label={`${title}: ${action}`}
+            disabled={disabled}
+            onClick={onToggle}
+          >
+            <Icon size={16} className={isSong && isActive ? "fill-current" : ""} />
+            {action}
+          </Button>
+        </div>
       </div>
     </li>
   );

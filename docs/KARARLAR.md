@@ -22,6 +22,7 @@ Neyi neden seçtiğimizin kaydı. Kurallar [README](../README.md), güncel durum
 | İş bölümü: Discover, Band Finder, Communities, Duets, Music Player ve ortak temel YENESDGN'de | Ekip böyle paylaştı. Ortak temeli tek kişi yazınca renk ve düğmeler çakışmaz |
 | Discover: frekans kadranı ve sanatçı ile şarkıların tek rastgele akışı. Başlık Besley, arayüz Hanken Grotesk | Ekip kadranı seçti. Yazı tipleri `latin-ext` destekler |
 | Frekans ayarında cızırtı ve türe özgü kısa müzik, Web Audio ile üretilir, kapatılabilir | Ekip istedi. Ses dosyası ve lisans gerektirmez |
+| Demo şarkılar radyo melodilerinden üretilip `public/audio/` içine yazılır. Şarkı çalarken frekans ayarlanırsa şarkı durur, sonra devam eder | Notalar tek yerde kalır, iki ses üst üste binmez |
 | Faz faz ilerleme, her faz sonunda değerlendirme | Paradigmalardan sapma erken görülür |
 | Duets: iki kişi aynı anda canlı çalar, backtrack ve partisyon ayrı iki dosyadır | Ekip böyle tanımladı. Birleşik kayıt yok. Önce backtrack yapılır |
 | Modüller: `landing`, `catalog`, `profile`, `daily-spin`, `match`, `player`, `band-finder`, `duet`, `community` | `catalog` sanatçı, şarkı ve Discover'ı; `profile` tercih, kayıt ve takibi tutar |

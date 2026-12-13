@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { GENRES, type GenreId } from "@/shared/music/vocabulary";
 import { Button } from "@/shared/ui/button";
 import { Vinyl } from "@/shared/ui/vinyl";
-import { useRadioSound } from "../hooks/use-radio-sound";
+import { useRadioSound, type RadioLink } from "../hooks/use-radio-sound";
 
 /** "Tümü" sits in the middle, so the knob starts centred and tunes both ways. */
 const STATIONS = [
@@ -25,15 +25,16 @@ const THUMB = "[&::-webkit-slider-thumb]:size-20 [&::-webkit-slider-thumb]:appea
 type FrequencyDialProps = Readonly<{
   value: GenreId | undefined;
   onChange: (genre: GenreId | undefined) => void;
-}>;
+}> &
+  RadioLink;
 
 /** Genre filter drawn as a radio: drag the knob, the scale slides under the needle. */
-export function FrequencyDial({ value, onChange }: FrequencyDialProps) {
+export function FrequencyDial({ value, onChange, ...link }: FrequencyDialProps) {
   const selected = STATIONS.findIndex(({ id }) => id === value);
   const [drag, setDrag] = useState<number | null>(null);
   const isHeld = useRef(false);
   const hasMoved = useRef(false);
-  const sound = useRadioSound();
+  const sound = useRadioSound(link);
   const position = drag ?? selected;
   /** 0 on a station, 1 exactly between two. */
   const noise = Math.abs(position - Math.round(position)) * 2;

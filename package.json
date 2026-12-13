@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "audio": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/make-audio.mjs",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "boundaries": "depcruise src",

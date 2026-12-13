@@ -1,7 +1,7 @@
 /*
  * Her animasyon bir amaca bağlıdır. Bileşenler süre veya easing yazmaz,
- * amacını söyler: intent-feedback, intent-guidance, intent-continuity.
- * Amacı bu üçünden birine uymayan animasyon eklenmez.
+ * amacını söyler: intent-feedback, intent-guidance, intent-continuity, intent-state.
+ * Amacı bu dördünden birine uymayan animasyon eklenmez.
  */
 @theme {
   /* Geri bildirim: "dokunuşun algılandı" (hover, basma, seçim) */
@@ -15,6 +15,17 @@
   /* Süreklilik: "bu hâlâ aynı nesne" (sayfa ve durum geçişleri) */
   --intent-duration-continuity: 320ms;
   --intent-ease-continuity: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Durum: "şu an çalışıyor" (çalan plağın dönüşü, 33 devir) */
+  --intent-duration-state: 1.8s;
+  --intent-ease-state: linear;
+
+  --animate-record: record var(--intent-duration-state) linear infinite;
+  @keyframes record {
+    to {
+      rotate: 360deg;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -22,6 +33,11 @@
     --intent-duration-feedback: 1ms;
     --intent-duration-guidance: 1ms;
     --intent-duration-continuity: 1ms;
+  }
+
+  /* Sonsuz animasyon 1ms ile titrer; tamamen durur. */
+  .intent-state {
+    animation: none !important;
   }
 }
 

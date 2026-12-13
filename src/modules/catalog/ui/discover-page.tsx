@@ -2,6 +2,7 @@
 
 import { Search, Shuffle } from "lucide-react";
 import { useState } from "react";
+import { usePlayer } from "@/modules/player";
 import { useLibrary } from "@/modules/profile";
 import { CITIES, type CityId, type GenreId } from "@/shared/music/vocabulary";
 import { Button } from "@/shared/ui/button";
@@ -9,6 +10,7 @@ import { SelectField } from "@/shared/ui/select-field";
 import { useShuffleSeed } from "../hooks/use-shuffle-seed";
 import { buildFeed, type FeedItem, type FeedOrder } from "../model/feed";
 import { artists, songs } from "../model/sample-data";
+import { toTrack } from "../model/to-track";
 import { FeedCard } from "./feed-card";
 import { FrequencyDial } from "./frequency-dial";
 
@@ -26,6 +28,8 @@ export function DiscoverPage() {
   const [hasStorageError, setStorageError] = useState(false);
   const { seed, reshuffle } = useShuffleSeed();
   const library = useLibrary();
+  const player = usePlayer();
+  const isSongPlaying = player.playback.status === "playing";
 
   const items = seed === undefined ? undefined : buildFeed({ artists, songs, filter: { query, genre, cityId }, order, seed });
 
@@ -53,7 +57,7 @@ export function DiscoverPage() {
         <p className="mt-1 text-sm text-muted">Frekansını ayarla. Sanatçılar ve şarkılar kurgusal örnek veridir.</p>
       </div>
 
-      <FrequencyDial value={genre} onChange={setGenre} />
+      <FrequencyDial value={genre} onChange={setGenre} isSongPlaying={isSongPlaying} onSound={player.interrupt} />
 
       <div className="grid gap-3 @lg:grid-cols-[1fr_14rem]">
         <label className="flex flex-col gap-1 text-sm text-muted">
@@ -104,15 +108,20 @@ export function DiscoverPage() {
       ) : (
         <ul className="grid gap-3 @2xl:grid-cols-2">
           {items
-            ? items.map((item) => (
-                <FeedCard
-                  key={item.id}
-                  item={item}
-                  isActive={isActive(item)}
-                  disabled={!library.isReady}
-                  onToggle={() => toggle(item)}
-                />
-              ))
+            ? items.map((item) => {
+                const track = item.kind === "song" ? toTrack(item.song, item.artist) : null;
+                return (
+                  <FeedCard
+                    key={item.id}
+                    item={item}
+                    isActive={isActive(item)}
+                    disabled={!library.isReady}
+                    onToggle={() => toggle(item)}
+                    onPlay={track ? () => player.play(track) : undefined}
+                    isPlaying={isSongPlaying && player.playback.track?.id === track?.id}
+                  />
+                );
+              })
             : Array.from({ length: 4 }, (_, index) => (
                 <li key={index} aria-hidden="true" className="h-36 rounded-xl bg-panel" />
               ))}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Besley, Hanken_Grotesk } from "next/font/google";
+import { PlayerProvider } from "@/modules/player";
 import "./globals.css";
 
 // latin-ext carries ğ, ş, ı and İ.
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${besley.variable} ${hanken.variable}`}>
-      <body>{children}</body>
+      <body>
+        <PlayerProvider>{children}</PlayerProvider>
+      </body>
     </html>
   );
 }
