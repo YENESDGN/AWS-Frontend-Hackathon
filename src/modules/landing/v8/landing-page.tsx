@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { animateRoad } from "./music-road";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import s from "./resonance.module.css";
 
 const scenes = ["Başlangıç", "Günün plağı", "Sanatçılar", "Topluluk", "Giriş"];
@@ -90,24 +92,21 @@ function LightRoad({ fromVinyl }: { fromVinyl: boolean }) {
 }
 
 function DemoLogin() {
-  const [provider, setProvider] = useState("");
-  if (provider)
-    return (
-      <div role="status">
-        <p>{provider} ile demo girişi tamamlandı.</p>
-        <button onClick={() => setProvider("")}>Giriş seçeneklerine dön</button>
-      </div>
-    );
+  const router = useRouter();
   return (
     <form
       className={s.login}
       onSubmit={(event) => {
         event.preventDefault();
-        setProvider("E-posta");
+        router.push("/anasayfa");
       }}
     >
       {["Spotify", "Apple Music"].map((name) => (
-        <button key={name} type="button" onClick={() => setProvider(name)}>
+        <button
+          key={name}
+          type="button"
+          onClick={() => router.push("/anasayfa")}
+        >
           {name} ile devam et
         </button>
       ))}
@@ -300,6 +299,9 @@ export function LandingPage() {
             resonance
           </button>
           <div>
+            <Link className={s.skip} href="/anasayfa">
+              Keşfe geç ↗
+            </Link>
             <button onClick={() => go(step === 4 ? 0 : 4)}>
               {step === 4 ? "Başa dön" : "Giriş yap ↗"}
             </button>

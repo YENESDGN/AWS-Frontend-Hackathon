@@ -1247,3 +1247,11 @@
 .stage nav button:hover:after {
   background-color: var(--acid);
 }
+.stage .skip{align-self:center;font:700 15px monospace;color:var(--acid);text-decoration:none;background:#100e14d9;padding:9px 12px;transform:rotate(-2deg)}
+.stage .skip:hover{text-decoration:underline}
+@media(max-width:600px){
+ .stage header .skip,.stage header>div button{font-size:12px;padding:9px 6px}
+ .stage header{padding-inline:3vw}
+ .stage header .logo{font-size:16px;padding:6px 9px;gap:4px}
+ .stage .logo i{width:23px;height:23px}
+}
