@@ -6,7 +6,8 @@ Neyi neden seçtiğimizin kaydı. Kurallar [README](../README.md), güncel durum
 
 | Konu | Not |
 |---|---|
-| Ses dosyaları | Henüz yok. Şarkılarda `audioSrc` boş, oynatıcı bu dosyaları bekliyor |
+| Duets'te cihaz sayısı | Öneri: iki kişi aynı ekranın karşısında. Farklı cihazlardan canlı düet sunucu gerektirir |
+| AWS yayınını kim yapacak | Öneri: ortak temel biter bitmez boş uygulamayla deneme |
 | Referans görsel | Brief'te anılıyor, henüz elimize ulaşmadı |
 | Teslim saati | `PRODUCT.md` 11:05'te 4 saat kaldığını yazıyor, yani 15:05 civarı. Teyit edilmedi |
 | Erişilebilirlik puanı | `PRODUCT.md` puanlandığını yazıyor. Teyit edilmedi |
@@ -17,14 +18,19 @@ Neyi neden seçtiğimizin kaydı. Kurallar [README](../README.md), güncel durum
 | Karar | Neden |
 |---|---|
 | Konsept: RESONANCE | Ekip seçti. Özeti [KONSEPT.md](KONSEPT.md) dosyasında |
-| Kapsam: landing, Daily Spin, Discover, Frequency Match. Yetişirse Band Finder | Brief'in tamamına süre yetmez. Bitmeyen sayfa menüde görünmez |
-| Modüller: `landing`, `catalog`, `profile`, `daily-spin`, `match`, `player`, yetişirse `band-finder` | `catalog` sanatçı, şarkı ve Discover'ı; `profile` tercih, kayıt ve takibi tutar |
+| Kapsam: landing, Daily Spin, Frequency Match, Discover, Music Player, Band Finder, Duets, Communities | Sıra [PLAN.md](../PLAN.md) dosyasında. Süre yetmezse sondan vazgeçilir, bitmeyen sayfa menüde görünmez |
+| İş bölümü: Discover, Band Finder, Communities, Duets, Music Player ve ortak temel YENESDGN'de | Ekip böyle paylaştı. Ortak temeli tek kişi yazınca renk ve düğmeler çakışmaz |
+| Discover: frekans kadranı ve sanatçı ile şarkıların tek rastgele akışı. Başlık Besley, arayüz Hanken Grotesk | Ekip kadranı seçti. Yazı tipleri `latin-ext` destekler |
+| Frekans ayarında cızırtı ve türe özgü kısa müzik, Web Audio ile üretilir, kapatılabilir | Ekip istedi. Ses dosyası ve lisans gerektirmez |
+| Faz faz ilerleme, her faz sonunda değerlendirme | Paradigmalardan sapma erken görülür |
+| Duets: iki kişi aynı anda canlı çalar, backtrack ve partisyon ayrı iki dosyadır | Ekip böyle tanımladı. Birleşik kayıt yok. Önce backtrack yapılır |
+| Modüller: `landing`, `catalog`, `profile`, `daily-spin`, `match`, `player`, `band-finder`, `duet`, `community` | `catalog` sanatçı, şarkı ve Discover'ı; `profile` tercih, kayıt ve takibi tutar |
 | `/` landing page, uygulama Discover ile açılır, ayrı dashboard yok | Jüri landing page bekliyor |
 | 4 kısa başlangıç sorusu ve hazır demo profili | Giriş sistemi yok, ama Daily Spin ve uyum skoru tercih bilgisi istiyor |
 | "Demo: yeni güne geç" düğmesi | Günde tek çevirme kuralıyla jüri ikinci kez deneyemez |
 | Her modül kendi verisini LocalStorage'da tutar, Context yalnızca oynatıcıda | Modüller ortak state üzerinden birbirine bağlanmaz |
 | Dördüncü animasyon amacı: `intent-state` | Dönen veya çalan plak mevcut üç amaca uymuyor |
-| CC0 sesler, yüzü seçilmeyen serbest lisanslı fotoğraflar, SVG plak etiketleri | Gerçek kişiler kurgusal sanatçı gibi gösterilmez |
+| Dummy veri, kendi ürettiğimiz sesler, yüzü seçilmeyen serbest lisanslı fotoğraflar, SVG plak etiketleri | Seste lisans sorunu çıkmaz, gerçek kişiler kurgusal sanatçı gibi gösterilmez |
 | Slogan İngilizce, özellik adları Türkçe ("Günün Plağı", "Frekans Uyumu") | Arayüz Türkçe |
 | Logic `main`, ekip arkadaşının işi `development` dalında | İki kişi birbirini beklemez. Logic `model/` ve `hooks/`, arayüz `ui/` klasöründe kalır |
 | Testler Node'un kendi aracıyla | Yeni paket gerektirmez, saf fonksiyonlar için yeterli |

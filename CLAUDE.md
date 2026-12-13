@@ -11,15 +11,17 @@ Otomatik yüklenen tek dosya budur. Aşağıdaki dosyaları yalnızca iş gerekt
 ## Durum (2026-12-13)
 
 - Hazır: iskelet, denetimler, CI, logic katmanı (`catalog`, `profile`, `daily-spin`, `match`) ve testleri. Logic `main`'de, ekip arkadaşı `development`'ta çalışıyor.
-- Yok: arayüz (landing page geçici içerik), `player`, `band-finder`, ses dosyaları.
-- Sıradaki: ortak temel (renk ve yazı tipi token'ları, `intent-state`, `shared/ui` düğmesi, `lucide-react`), sonra modüllerin `ui/` klasörleri. Hook'ları README'deki tablodan kullan.
+- İş bölümü: Discover, Band Finder, Communities, Duets, Music Player ve ortak temel YENESDGN'de.
+- Arayüz: `/kesfet` hazır (onay bekliyor), ortak temel `shared/ui` içinde. Yok: landing page, `player`, `band-finder`, `duet`, `community`, dummy sesler.
+- Sıradaki: `PLAN.md` Faz 1 onayı, sonra Faz 2. Faz onaysız kapanmaz, sonraki faza onaysız geçilmez.
 - Paralel: boş iskeletle AWS deploy denemesi, henüz yapılmadı.
-- Ekipten bekleniyor: referans görsel, CC0 sesler, teslim saati teyidi (15:05 civarı görünüyor).
+- Ekipten bekleniyor: referans görsel, AWS hesabı, teslim saati teyidi (15:05 civarı görünüyor).
 
 ## Ne lazımsa nerede
 
 | Ne zaman | Oku |
 |---|---|
+| Faza başlarken ve faz kapatırken | `PLAN.md` → ilgili faz, "Faz sonu değerlendirmesi" |
 | Kod, bileşen, animasyon veya responsive düzen yazmadan önce | `README.md` → ilgili başlık |
 | Araç, kütüphane, mimari veya konsept önermeden önce | `docs/KARARLAR.md` (açık konular, nedenler, elenenler) |
 | Özellik, metin veya tasarım yazmadan önce | `docs/KONSEPT.md`, `PRODUCT.md` |
