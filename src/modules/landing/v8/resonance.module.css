@@ -1077,3 +1077,38 @@
 .stage nav .pause {
   width: 44px;
 }
+
+/* Straight to the home page, past the scenes. */
+.stage .skip {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font: 700 15px monospace;
+  color: var(--acid);
+  background: #100e14d9;
+  transform: rotate(-2deg);
+}
+.stage .skip:hover {
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .stage header .skip,
+  .stage header > div button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .stage header {
+    padding-inline: 3vw;
+  }
+  .stage header .logo {
+    font-size: 16px;
+    padding: 6px 9px;
+    gap: 4px;
+  }
+  .stage .logo i {
+    width: 23px;
+    height: 23px;
+  }
+}

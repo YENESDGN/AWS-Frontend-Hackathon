@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { artists, Sleeve, songs } from "@/modules/catalog";
@@ -293,6 +294,9 @@ export function LandingPage({ homeHref }: { homeHref: string }) {
             resonance
           </button>
           <div>
+            <Link className={s.skip} href={homeHref}>
+              Keşfe geç ↗
+            </Link>
             <button onClick={() => go(step === 4 ? 0 : 4)}>
               {step === 4 ? "Başa dön" : "Giriş yap ↗"}
             </button>

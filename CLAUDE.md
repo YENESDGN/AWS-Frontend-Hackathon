@@ -10,9 +10,9 @@ Otomatik yüklenen tek dosya budur. Aşağıdaki dosyaları yalnızca iş gerekt
 
 ## Durum (2026-12-13)
 
-- Hazır: iskelet, denetimler, CI, bütün modüllerin mantığı ve testleri. `feature/bercin` (landing v8) `main`'e birleştirildi.
-- İş bölümü: Discover, Band Finder, Communities, Duets, Music Player, ana sayfa ve ortak temel YENESDGN'de. Landing ekip arkadaşında.
-- Arayüz: `/` landing, demo girişi `/ana-sayfa` akışını açar. `/kesfet`, `/grup-bul`, `/duet`, `/topluluklar`, `/gunun-plagi` ve mini oynatıcı landing'in afiş tarzında. Yok: ayrı Frekans Uyumu sayfası (akışta liste olarak var), başlangıç soruları.
+- Hazır: iskelet, denetimler, CI, bütün modüllerin mantığı ve testleri. `feature/bercin` (landing v8 ve ana sayfa) `main`'e birleştirildi.
+- İş bölümü: Band Finder, Communities, Duets, Music Player, Günün Plağı ve ortak temel YENESDGN'de. Landing ve ana sayfa ekip arkadaşında.
+- Arayüz: `/` landing, demo girişi `/ana-sayfa`'yı açar. `/gunun-plagi`, `/grup-bul`, `/duet`, `/topluluklar` ve mini oynatıcı landing'in afiş tarzında. Ayrı Keşfet sayfası silindi, keşif ana sayfada. Yok: Frekans Uyumu ekranı (mantığı hazır), başlangıç soruları.
 - Sıradaki: Faz 7 (yayın ve teslim). Faz onaysız kapanmaz, sonraki faza onaysız geçilmez.
 - Paralel: boş iskeletle AWS deploy denemesi, henüz yapılmadı.
 - Ekipten bekleniyor: referans görsel, AWS hesabı, teslim saati teyidi (15:05 civarı görünüyor).

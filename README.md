@@ -66,8 +66,6 @@ Bileşenler hesap yapmaz ve LocalStorage'a dokunmaz, bu hook'ları çağırır:
 
 `catalog` hook değil veri ve fonksiyon verir: `artists`, `songs`, `filterArtists`, `undergroundRadar`, `newReleases`.
 
-Başka sayfaya girecek hazır parçalar: `FeedPost` ve `Sleeve` (catalog), `BandPost` (band-finder), `DuetPost` (duet), `CommunityPicks` (community), `PeoplePicks` (match), `DailyRecord` (daily-spin). `home` modülü bunları tek akışta dizer.
-
 - `isReady` yanlışken veya `status` `loading` iken iskelet gösterilir, çünkü sunucu kullanıcının kayıtlarını bilmez.
 - Kaydeden fonksiyonlar tarayıcı kaydı reddederse `false` döndürür.
 - Sanatçılar, şarkılar ve kişiler kurgusal örnek veridir, arayüzde belirtilir.

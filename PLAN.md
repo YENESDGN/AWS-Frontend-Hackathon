@@ -147,7 +147,7 @@ Değerlendirme üç satırla biter: ne çalışıyor, ne eksik kaldı, sonraki f
 | 4 | Tamam | `/duet`: üç demo düet, rol dağıtımı, ses içinde dört vuruşluk sayım, akor ve ölçü takibi, duraklat, başa al. Sayfadan çıkınca susar. Arayüz bilerek sade. İki kişiyle ve gerçek telefonda denenmedi |
 | 5 | Tamam | Her düette vokal rolü, ayrı dosyada partisyon (`model/parts.ts`), iki panel: şimdi sen, hazırlan, bekle. Mini oynatıcı bu sayfada gizli. İki kişiyle ve gerçek telefonda denenmedi |
 | 6 | Tamam | `/topluluklar`: tür başına bir demo topluluk, tür ve Katıldıklarım filtresi, katıl ve ayrıl. Paylaşım ve mesajlaşma yok |
-| 7 | Sürüyor | `feature/bercin` birleşti, bütün sayfalar landing tarzına geçti, `/ana-sayfa` akışı ve demo girişi eklendi. AWS yayını ve gerçek telefonda deneme yapılmadı |
+| 7 | Sürüyor | `feature/bercin` birleşti, bütün sayfalar landing tarzına geçti, ana sayfa ekip arkadaşının keşif sayfası oldu, Faz 1'in `/kesfet` sayfası silindi, demo girişi eklendi. AWS yayını ve gerçek telefonda deneme yapılmadı |
 
 ## Ekip arkadaşıyla ortak dosyalar
 

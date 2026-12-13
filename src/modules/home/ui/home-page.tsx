@@ -1,98 +1,400 @@
 "use client";
+import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import {
+  Heart,
+  Search,
+  ArrowUpRight,
+  Disc3,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  Plus,
+  Check,
+  Pause,
+  Play,
+} from "./icons";
+import { artists, songs, toTrack, type Artist, type Song } from "@/modules/catalog";
+import { useDailySpin } from "@/modules/daily-spin";
+import { usePlayer } from "@/modules/player";
+import { useLibrary } from "@/modules/profile";
+import { CITIES, GENRES } from "@/shared/music/vocabulary";
+import s from "./home.module.css";
 
-import { useState } from "react";
-import { BandPost, listings } from "@/modules/band-finder";
-import { artists, buildFeed, FeedPost, songs } from "@/modules/catalog";
-import { CommunityPicks } from "@/modules/community";
-import { DailyRecord } from "@/modules/daily-spin";
-import { DuetPost, duets } from "@/modules/duet";
-import { PeoplePicks } from "@/modules/match";
-import { Button, ButtonLink } from "@/shared/ui/button";
-import { PageTitle } from "@/shared/ui/page-title";
-import { weave } from "../model/weave";
-
-const PAGE = 8;
-
-const releases = buildFeed({ artists, songs, filter: {}, order: "releases", seed: 0 }).filter((item) => item.kind === "song");
-
-// Newest songs lead; flyers and duet calls take turns between them.
-const guests = weave(
-  listings.map(({ id }) => ({ kind: "band" as const, id })),
-  duets.map((duet) => ({ kind: "duet" as const, id: duet.id, duet })),
-  2,
+const artistOf = (song: Song) => artists.find((a) => a.id === song.artistId)!;
+const genre = (a: Artist) => GENRES.find((g) => g.id === a.genre)?.label;
+const city = (a: Artist) => CITIES.find((c) => c.id === a.cityId)?.label;
+const featured = [artists[2], artists[8], artists[12]];
+const calls = [
+  {
+    artist: featured[0],
+    role: "Bas gitar",
+    title: "Garaj provası için basçı arıyoruz",
+    body: "Cumartesi günü Çatı Katı’nı birlikte çalalım. İlk provaya kendi bas yürüyüşünü getir.",
+  },
+  {
+    artist: featured[1],
+    role: "Düet",
+    title: "Pazartesi Yok’a ikinci bir ses",
+    body: "Nakaratı beraber söyleyelim. Önce uzaktan bir prova, ardından akustik bir kayıt planlıyoruz.",
+  },
+  {
+    artist: featured[2],
+    role: "Davul",
+    title: "Yeni kayıt için davulcu arıyoruz",
+    body: "Yedinci Kat için ağır tempolu bir davul düzenlemesi yazıyoruz. Kendi yorumuna yer var.",
+  },
+];
+const order = [14, 6, 10, 4, 0, 13, 11, 15, 8, 2, 1, 3, 5, 7, 9, 12];
+const catalog = order.flatMap((i) =>
+  songs.filter((song) => song.artistId === artists[i].id).reverse(),
 );
-const posts = weave(releases, guests, 2);
-
-const FILTERS = [
-  { id: "all", label: "Hepsi" },
-  { id: "song", label: "Şarkılar" },
-  { id: "band", label: "Gruplar" },
-  { id: "duet", label: "Düetler" },
-] as const;
-
-/** The social home: today's record, then one calm feed. Every post belongs to its own module. */
-export function HomePage() {
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
-  const [shown, setShown] = useState(PAGE);
-  const found = posts.filter(({ kind }) => filter === "all" || kind === filter);
-
+const first = catalog.filter(
+  (v, i) => catalog.findIndex((x) => x.artistId === v.artistId) === i,
+);
+function Cover({ song }: { song: Song }) {
+  const i = first.findIndex((t) => t.artistId === song.artistId);
   return (
-    <div className="flex flex-col gap-6">
-      <PageTitle title="Bugün" note="ne çalıyor?">
-        Yeni şarkılar, grup ilanları ve düet çağrıları tek akışta. Kişiler ve gruplar kurgusal örnek veridir.
-      </PageTitle>
-
-      {/* On phones the record comes first, from lg up it opens the side column. */}
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,34rem)_minmax(0,25rem)] lg:grid-rows-[auto_1fr] lg:justify-between">
-        <section aria-label="Günün plağı" className="min-w-0 lg:col-start-2">
-          <DailyRecord />
-        </section>
-
-        <section aria-label="Akış" className="flex min-w-0 flex-col gap-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-          <div role="group" aria-label="Akışı süz" className="flex flex-wrap gap-2">
-            {FILTERS.map(({ id, label }) => (
-              <Button
-                key={id}
-                aria-pressed={filter === id}
-                onClick={() => {
-                  setFilter(id);
-                  setShown(PAGE);
-                }}
-              >
-                {label}
-              </Button>
-            ))}
-          </div>
-          <ul className="flex flex-col gap-6">
-            {found.slice(0, shown).map((post) => {
-              if (post.kind === "band") return <BandPost key={post.id} listingId={post.id} />;
-              if (post.kind === "duet") return <DuetPost key={post.id} duet={post.duet} href="/duet" />;
-              return <FeedPost key={post.id} item={post} />;
-            })}
-          </ul>
-          {shown < found.length ? (
-            <Button className="self-center" onClick={() => setShown((count) => count + PAGE)}>
-              Daha fazla göster
-            </Button>
-          ) : (
-            <p className="text-center font-hand text-2xl font-bold text-flame">Hepsini gördün.</p>
-          )}
-        </section>
-
-        <div className="flex min-w-0 flex-col gap-8 lg:col-start-2">
-          <section className="bg-paper p-4 text-ground md:p-5">
-            <h2 className="font-display text-2xl font-bold tracking-tight">Frekansı sana yakın olanlar</h2>
-            <PeoplePicks count={4} />
-          </section>
-          <section>
-            <h2 className="font-display text-2xl font-bold tracking-tight">Kalabalık topluluklar</h2>
-            <CommunityPicks count={3} />
-            <ButtonLink href="/topluluklar" className="mt-2">
-              Hepsini gör
-            </ButtonLink>
-          </section>
+    <span className={s.cover} data-art={i % 8} aria-hidden="true">
+      <i />
+      <b>{song.title}</b>
+      <small>R / {String(i + 1).padStart(2, "0")}</small>
+    </span>
+  );
+}
+export function HomePage() {
+  const [isLibrary, setLibrary] = useState(false),
+    [query, setQuery] = useState(""),
+    [slide, setSlide] = useState(0),
+    [all, setAll] = useState(false);
+  const [artist, setArtist] = useState<Artist | null>(null),
+    [call, setCall] = useState<number | null>(null);
+  const [joined, setJoined] = useState<number[]>([]),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  const modal = useRef<HTMLDialogElement>(null);
+  const lib = useLibrary(),
+    daily = useDailySpin(),
+    player = usePlayer();
+  const feature = featured[slide];
+  const discovery =
+    daily.status.kind === "completed" && !busy ? daily.status.discovery : null;
+  const canSpin = daily.status.kind === "ready" && daily.status.canSurprise;
+  const term = query.trim().toLocaleLowerCase("tr");
+  const results = catalog.filter((song) =>
+    [
+      song.title,
+      artistOf(song).name,
+      genre(artistOf(song)),
+      city(artistOf(song)),
+    ]
+      .join(" ")
+      .toLocaleLowerCase("tr")
+      .includes(term),
+  );
+  const shown = term
+    ? results
+    : isLibrary
+      ? catalog.filter((t) => lib.savedSongIds.includes(t.id))
+      : all
+        ? first
+        : first.slice(0, 5);
+  function showLibrary(next: boolean) {
+    setLibrary(next);
+    setQuery("");
+    setAll(false);
+  }
+  function open(a: Artist, n: number | null = null) {
+    setArtist(a);
+    setCall(n);
+    modal.current?.showModal();
+  }
+  function save(ok: boolean) {
+    setError(ok ? "" : "Tarayıcı kaydetmeye izin vermedi.");
+  }
+  useEffect(() => {
+    if (!busy) return;
+    const timer = setTimeout(
+      () => setBusy(false),
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 1250,
+    );
+    return () => clearTimeout(timer);
+  }, [busy]);
+  function spin() {
+    if (discovery) {
+      open(discovery.artist);
+      return;
+    }
+    if (daily.spin()) {
+      setBusy(true);
+      setError("");
+    } else setError("Plak kaydedilemedi. Tarayıcı depolama iznini kontrol et.");
+  }
+  function like(song: Song) {
+    const saved = lib.savedSongIds.includes(song.id);
+    return (
+      <button
+        className={s.heart}
+        aria-label={song.title + " kaydet"}
+        aria-pressed={saved}
+        onClick={() => save(lib.toggleSaved(song.id))}
+      >
+        <Heart size={19} fill={saved ? "currentColor" : "none"} />
+      </button>
+    );
+  }
+  function listen(song: Song) {
+    const track = toTrack(song, artistOf(song));
+    if (!track) return null;
+    const isPlaying = player.playback.track?.id === track.id && player.playback.status === "playing";
+    return (
+      <button
+        className={s.play}
+        aria-label={song.title + (isPlaying ? " duraklat" : " dinle")}
+        onClick={() => player.play(track)}
+      >
+        {isPlaying ? <Pause size={17} /> : <Play size={17} fill="currentColor" />}
+      </button>
+    );
+  }
+  const follow = artist && lib.followedArtistIds.includes(artist.id);
+  return (
+    <div className={s.home}>
+      <div className={s.wipe} aria-hidden="true" />
+      <div className={s.wrap}>
+        <div className={s.tools}>
+          <label className={s.search}>
+            <Search size={18} />
+            <input
+              type="search"
+              value={query}
+              placeholder="Şarkı, sanatçı, tür veya şehir ara"
+              aria-label="Müzik ara"
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+          <button className={s.library} aria-pressed={isLibrary} onClick={() => showLibrary(!isLibrary)}>
+            <Heart size={18} fill={isLibrary ? "currentColor" : "none"} />
+            Kitaplığım
+          </button>
         </div>
+        {!isLibrary && !term && (
+          <>
+            <div className={s.top}>
+              <section className={s.feature} data-band={slide}>
+                <div className={s.tag}>✷　VİTRİNDE</div>
+                <div key={slide} className={s.bio}>
+                  <h1>{feature.name}</h1>
+                  <p>
+                    {genre(feature)}　/　{city(feature)}　/　
+                    {feature.monthlyListeners.toLocaleString("tr-TR")} aylık
+                    dinleyici
+                  </p>
+                  <button className={s.cta} onClick={() => open(feature)}>
+                    Sanatçıyı keşfet <ArrowUpRight size={19} />
+                  </button>
+                </div>
+                <div className={s.arrows}>
+                  <button
+                    aria-label="Önceki sanatçı"
+                    onClick={() => setSlide((slide + 2) % 3)}
+                  >
+                    <ChevronLeft />
+                  </button>
+                  <button
+                    aria-label="Sonraki sanatçı"
+                    onClick={() => setSlide((slide + 1) % 3)}
+                  >
+                    <ChevronRight />
+                  </button>
+                </div>
+              </section>
+              <section className={s.spin} aria-live="polite">
+                <h2>Günün plağı</h2>
+                <button
+                  className={s.disc}
+                  data-busy={busy}
+                  aria-label={discovery ? "Bugünkü sanatçı" : "Plağı döndür"}
+                  onClick={spin}
+                  disabled={
+                    busy || (!discovery && !canSpin)
+                  }
+                >
+                  <i>resonance</i>
+                </button>
+                <strong>
+                  {discovery
+                    ? discovery.song.title
+                    : busy
+                      ? "Çevriliyor…"
+                      : "Bugün ne çıkacak?"}
+                </strong>
+                {discovery ? (
+                  <button
+                    className={s.result}
+                    onClick={() => open(discovery.artist)}
+                  >
+                    {discovery.artist.name} ↗
+                  </button>
+                ) : (
+                  <button
+                    className={s.turn}
+                    onClick={spin}
+                    disabled={busy || !canSpin}
+                  >
+                    <Disc3 size={17} />
+                    Plağı çevir
+                  </button>
+                )}
+                <Link className={s.pick} href="/gunun-plagi">
+                  {discovery ? "Plağı dinle" : "Türü sen seç"}
+                </Link>
+              </section>
+            </div>
+          </>
+        )}
+        {error && <p role="alert">{error}</p>}
+        <section aria-label="Şarkılar">
+            <div className={s.row}>
+              <h2>
+                {term
+                  ? "Arama sonuçları"
+                  : isLibrary
+                    ? "Kaydedilenler"
+                    : "Radarın altında"}
+              </h2>
+              {!term && !isLibrary && (
+                <button onClick={() => setAll(!all)}>
+                  {all ? "Daha az" : "Tümünü gör"} <ArrowUpRight size={16} />
+                </button>
+              )}
+            </div>
+            {!shown.length && (
+              <p>
+                {term
+                  ? "Sonuç yok. Başka bir şarkı veya sanatçı ara."
+                  : "Şarkıların yanındaki kalbe dokunarak ilk parçanı kaydet."}
+              </p>
+            )}
+            <div className={s.grid}>
+              {shown.map((song) => (
+                <article key={song.id}>
+                  <button
+                    className={s.track}
+                    onClick={() => open(artistOf(song))}
+                  >
+                    <Cover song={song} />
+                    <strong>{song.title}</strong>
+                    <span>{artistOf(song).name}</span>
+                  </button>
+                  {listen(song)}
+                  {like(song)}
+                </article>
+              ))}
+            </div>
+            {isLibrary && !term && (
+              <>
+                <div className={s.row}>
+                  <h2>Takip ettiklerin</h2>
+                </div>
+                {!lib.followedArtistIds.length && (
+                  <p>Takip ettiğin sanatçılar burada görünecek.</p>
+                )}
+                {artists
+                  .filter((a) => lib.followedArtistIds.includes(a.id))
+                  .map((a) => (
+                    <button
+                      className={s.list}
+                      key={a.id}
+                      onClick={() => open(a)}
+                    >
+                      {a.name}
+                      <ArrowUpRight />
+                    </button>
+                  ))}
+              </>
+            )}
+        </section>
+        {!term && !isLibrary && (
+          <>
+            <div className={s.row}>
+              <h2>Açık çağrılar</h2>
+              <Link href="/grup-bul">
+                Bütün ilanlar <ArrowUpRight size={16} />
+              </Link>
+            </div>
+            <div className={s.calls}>
+              {calls.map((c, i) => (
+                <button key={c.role} onClick={() => open(c.artist, i)}>
+                  <span>{joined.includes(i) ? "✓ İlgileniyorum" : c.role}</span>
+                  <strong>{c.title}</strong>
+                  {c.artist.name} · {city(c.artist)}
+                  <ArrowUpRight size={19} />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        <footer>Demo · Sanatçılar, parçalar ve ilanlar kurgusaldır.</footer>
       </div>
+      <dialog ref={modal} aria-label="Sanatçı ayrıntıları" className={s.modal}>
+        {artist && (
+          <section>
+            <button
+              aria-label="Kapat"
+              className={s.close}
+              onClick={() => modal.current?.close()}
+            >
+              <X />
+            </button>
+            <small>
+              {genre(artist)}　/　{city(artist)}
+            </small>
+            <h2>{artist.name}</h2>
+            <p>{artist.bio}</p>
+            {call !== null ? (
+              <>
+                <h3>{calls[call].title}</h3>
+                <p>{calls[call].body}</p>
+                <button
+                  className={s.cta}
+                  onClick={() =>
+                    setJoined(
+                      joined.includes(call)
+                        ? joined.filter((i) => i !== call)
+                        : [...joined, call],
+                    )
+                  }
+                >
+                  {joined.includes(call) ? "✓ İlgileniyorum" : "İlgileniyorum"}
+                </button>
+                <p>Demo · Seçim bu oturumda kalır, mesaj gönderilmez.</p>
+              </>
+            ) : (
+              <>
+                <button
+                  className={s.cta}
+                  aria-pressed={!!follow}
+                  onClick={() => save(lib.toggleFollowed(artist.id))}
+                >
+                  {follow ? <Check size={18} /> : <Plus size={18} />}
+                  {follow ? "Takip ediliyor" : "Takip et"}
+                </button>
+                {songs
+                  .filter((t) => t.artistId === artist.id)
+                  .map((song) => (
+                    <div className={s.list} key={song.id}>
+                      {listen(song)}
+                      {song.title}
+                      {like(song)}
+                    </div>
+                  ))}
+              </>
+            )}
+            {error && <p role="alert">{error}</p>}
+          </section>
+        )}
+      </dialog>
     </div>
   );
 }
