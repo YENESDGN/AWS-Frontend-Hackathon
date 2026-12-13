@@ -16,13 +16,13 @@ export function AppHeader({ items }: { items: readonly NavItem[] }) {
           <Vinyl className="size-8" labelClassName="fill-accent" />
           RESONANCE
         </Link>
-        <nav aria-label="Ana menü" className="flex gap-1">
+        <nav aria-label="Ana menü" className="flex flex-wrap gap-1">
           {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
-              className="flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-muted transition-colors intent-feedback hover:text-ink aria-[current=page]:bg-wine aria-[current=page]:text-ink"
+              className="flex min-h-11 items-center rounded-full px-3 md:px-4 text-sm font-semibold text-muted transition-colors intent-feedback hover:text-ink aria-[current=page]:bg-wine aria-[current=page]:text-ink"
             >
               {item.label}
             </Link>

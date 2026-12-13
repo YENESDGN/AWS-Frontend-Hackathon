@@ -146,7 +146,7 @@ Değerlendirme üç satırla biter: ne çalışıyor, ne eksik kaldı, sonraki f
 | 3 | Tamam | `/grup-bul`: 8 demo ilan, dört filtre, `scoreMatch` ile uyum, boş koltuklu kadro, katılım isteği ve ilan kaydetme. İlan oluşturma yapılmadı. Gerçek telefonda denenmedi |
 | 4 | Tamam | `/duet`: üç demo düet, rol dağıtımı, ses içinde dört vuruşluk sayım, akor ve ölçü takibi, duraklat, başa al. Sayfadan çıkınca susar. Arayüz bilerek sade. İki kişiyle ve gerçek telefonda denenmedi |
 | 5 | Tamam | Her düette vokal rolü, ayrı dosyada partisyon (`model/parts.ts`), iki panel: şimdi sen, hazırlan, bekle. Mini oynatıcı bu sayfada gizli. İki kişiyle ve gerçek telefonda denenmedi |
-| 6 | Başlamadı | |
+| 6 | Tamam | `/topluluklar`: tür başına bir demo topluluk, tür ve Katıldıklarım filtresi, katıl ve ayrıl. Paylaşım ve mesajlaşma yok |
 | 7 | Başlamadı | |
 
 ## Ekip arkadaşıyla ortak dosyalar
