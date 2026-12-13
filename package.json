@@ -1,0 +1,38 @@
+{
+  "name": "aws-frontend-hackathon",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "boundaries": "depcruise src",
+    "check": "npm run lint && npm run typecheck && npm run boundaries && npm run duplicates",
+    "graph": "mkdir -p docs && depcruise src --include-only \"^src\" --collapse \"^src/(app|modules/[^/]+|shared/[^/]+)\" --output-type mermaid --output-to docs/module-graph.mmd",
+    "duplicates": "jscpd src --exit-code",
+    "duplicates:similar": "jscpd src --similarity --min-tokens 40 --min-lines 4"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "jscpd": "^5.4.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

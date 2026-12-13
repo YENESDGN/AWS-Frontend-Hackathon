@@ -1,0 +1,34 @@
+/*
+ * Her animasyon bir amaca bağlıdır. Bileşenler süre veya easing yazmaz,
+ * amacını söyler: intent-feedback, intent-guidance, intent-continuity.
+ * Amacı bu üçünden birine uymayan animasyon eklenmez.
+ */
+@theme {
+  /* Geri bildirim: "dokunuşun algılandı" (hover, basma, seçim) */
+  --intent-duration-feedback: 140ms;
+  --intent-ease-feedback: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Yönlendirme: "sıradaki önemli şey burada" (içeriğin belirmesi, vurgu) */
+  --intent-duration-guidance: 480ms;
+  --intent-ease-guidance: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Süreklilik: "bu hâlâ aynı nesne" (sayfa ve durum geçişleri) */
+  --intent-duration-continuity: 320ms;
+  --intent-ease-continuity: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --intent-duration-feedback: 1ms;
+    --intent-duration-guidance: 1ms;
+    --intent-duration-continuity: 1ms;
+  }
+}
+
+/* Yukarıya süre ve easing eklemek yeterli, sınıfı buradan oluşur. */
+@utility intent-* {
+  transition-duration: --value(--intent-duration-*);
+  transition-timing-function: --value(--intent-ease-*);
+  animation-duration: --value(--intent-duration-*);
+  animation-timing-function: --value(--intent-ease-*);
+}
