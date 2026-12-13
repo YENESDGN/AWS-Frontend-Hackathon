@@ -141,7 +141,7 @@ Değerlendirme üç satırla biter: ne çalışıyor, ne eksik kaldı, sonraki f
 | Faz | Sonuç | Eksik kalan veya değişen |
 |---|---|---|
 | 0 | Kısmen (Faz 1 için) | Token'lar, yazı tipi, düğme, seçim alanı, plak, menü hazır. `intent-state` Faz 2'ye kaldı. AWS yayını denenmedi |
-| 1 | Onay bekliyor | `/kesfet`: ortada sürüklenen radyo düğmeli ve sesli frekans ayarı, arama, şehir, karışık akış, kaydet ve takip. Değişen: sanatçı ve şarkılar tek rastgele akışta, radar ve yeni çıkanlar sıralama seçeneği. Tarayıcıda 320-1280 piksel denendi |
+| 1 | Tamam | `/kesfet`: ortada sürüklenen radyo düğmeli ve sesli frekans ayarı, arama, şehir, karışık akış, kaydet ve takip. Değişen: sanatçı ve şarkılar tek rastgele akışta, radar ve yeni çıkanlar sıralama seçeneği. Tarayıcıda 320-1280 piksel denendi |
 | 2 | Başlamadı | |
 | 3 | Başlamadı | |
 | 4 | Başlamadı | |
