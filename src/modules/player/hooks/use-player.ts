@@ -10,6 +10,8 @@ export type Player = Readonly<{
   interrupt: (ms: number) => void;
   seek: (time: number) => void;
   close: () => void;
+  /** Closes only when the given track is loaded. */
+  release: (trackId: string) => void;
 }>;
 
 export const PlayerContext = createContext<Player | null>(null);

@@ -4,6 +4,7 @@ import { AppHeader } from "@/shared/ui/app-header";
 const NAV_ITEMS = [
   { href: "/kesfet", label: "Keşfet" },
   { href: "/grup-bul", label: "Grup Bul" },
+  { href: "/duet", label: "Düet" },
 ] as const;
 
 export default function AppLayout({ children }: LayoutProps<"/">) {

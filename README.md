@@ -62,7 +62,7 @@ Bileşenler hesap yapmaz ve LocalStorage'a dokunmaz, bu hook'ları çağırır:
 | `useLibrary()` | `savedSongIds`, `followedArtistIds`, `toggleSaved(id)`, `toggleFollowed(id)` |
 | `useDailySpin()` | `status` (`loading`, `ready`, `empty`, `completed`), `history`, `spin()`, `skipToNextDay()` |
 | `useMatches()` | `matches` (skora göre sıralı, gerekçeli), `requestedIds`, `toggleRequest(id)` |
-| `usePlayer()` | `playback`, `play(track)`, `seek(saniye)`, `interrupt(ms)`, `close()` |
+| `usePlayer()` | `playback`, `play(track)`, `seek(saniye)`, `interrupt(ms)`, `close()`, `release(trackId)` |
 
 `catalog` hook değil veri ve fonksiyon verir: `artists`, `songs`, `filterArtists`, `undergroundRadar`, `newReleases`.
 

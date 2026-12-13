@@ -23,6 +23,9 @@ Neyi neden seçtiğimizin kaydı. Kurallar [README](../README.md), güncel durum
 | Discover: frekans kadranı ve sanatçı ile şarkıların tek rastgele akışı. Başlık Besley, arayüz Hanken Grotesk | Ekip kadranı seçti. Yazı tipleri `latin-ext` destekler |
 | Frekans ayarında cızırtı ve türe özgü kısa müzik, Web Audio ile üretilir, kapatılabilir | Ekip istedi. Ses dosyası ve lisans gerektirmez |
 | Demo şarkılar radyo melodilerinden üretilip `public/audio/` içine yazılır. Şarkı çalarken frekans ayarlanırsa şarkı durur, sonra devam eder | Notalar tek yerde kalır, iki ses üst üste binmez |
+| Arayüz şimdilik sade tutulur, görsel iş mantık oturunca ele alınır | Ekip istedi |
+| Düet sayımı ses dosyasının içindedir, ekran oynatma saatini izler | Sayım, akor ve partisyon tek saate bağlı kalır, duraklatınca kaymaz |
+| Her düette bir vokal rolü, sözler ekranda okunur ve bu demo için yazılmıştır. Sese insan sesi eklenmez | Ekip vokal istedi, vokali kullanıcı canlı söyler |
 | Faz faz ilerleme, her faz sonunda değerlendirme | Paradigmalardan sapma erken görülür |
 | Duets: iki kişi aynı anda canlı çalar, backtrack ve partisyon ayrı iki dosyadır | Ekip böyle tanımladı. Birleşik kayıt yok. Önce backtrack yapılır |
 | Modüller: `landing`, `catalog`, `profile`, `daily-spin`, `match`, `player`, `band-finder`, `duet`, `community` | `catalog` sanatçı, şarkı ve Discover'ı; `profile` tercih, kayıt ve takibi tutar |

@@ -9,7 +9,7 @@ import { formatTime } from "../model/playback";
 export function MiniPlayer() {
   const { playback, play, seek, close } = usePlayer();
   const { track, status, time, duration } = playback;
-  if (!track) return null;
+  if (!track || track.hasOwnControls) return null;
 
   const isPlaying = status === "playing";
   const Icon = status === "error" ? RotateCcw : isPlaying ? Pause : Play;

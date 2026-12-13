@@ -1,5 +1,12 @@
 /** What the player needs to know about a sound. Other modules convert their data into this. */
-export type Track = Readonly<{ id: string; title: string; subtitle: string; src: string }>;
+export type Track = Readonly<{
+  id: string;
+  title: string;
+  subtitle: string;
+  src: string;
+  /** The page playing it has its own controls, so the mini player stays hidden. */
+  hasOwnControls?: boolean;
+}>;
 
 export type Playback = Readonly<{
   track: Track | null;

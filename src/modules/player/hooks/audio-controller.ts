@@ -7,13 +7,23 @@ import type { PlaybackEvent, Track } from "../model/playback";
 export const createAudioController = (dispatch: (event: PlaybackEvent) => void) => {
   let audio: HTMLAudioElement | undefined;
   let resumeTimer: number | undefined;
+  let clock: number | undefined;
+  let trackId: string | undefined;
 
   const element = (): HTMLAudioElement => {
     if (audio) return audio;
     const next = new Audio();
     const progress = () => dispatch({ type: "progress", time: next.currentTime, duration: next.duration });
-    next.addEventListener("playing", () => dispatch({ type: "playing" }));
-    next.addEventListener("pause", () => dispatch({ type: "paused" }));
+    // "timeupdate" fires only about four times a second, too coarse to follow beats.
+    next.addEventListener("playing", () => {
+      window.clearInterval(clock);
+      clock = window.setInterval(progress, 100);
+      dispatch({ type: "playing" });
+    });
+    next.addEventListener("pause", () => {
+      window.clearInterval(clock);
+      dispatch({ type: "paused" });
+    });
     next.addEventListener("error", () => dispatch({ type: "failed" }));
     next.addEventListener("timeupdate", progress);
     next.addEventListener("durationchange", progress);
@@ -34,8 +44,18 @@ export const createAudioController = (dispatch: (event: PlaybackEvent) => void) 
       .catch(() => dispatch({ type: "paused" }));
   };
 
+  const close = () => {
+    forgetResume();
+    trackId = undefined;
+    audio?.pause();
+    audio?.removeAttribute("src");
+    dispatch({ type: "closed" });
+  };
+
   return {
     load: (track: Track) => {
+      forgetResume();
+      trackId = track.id;
       dispatch({ type: "load", track });
       element().src = track.src;
       resume();
@@ -55,14 +75,14 @@ export const createAudioController = (dispatch: (event: PlaybackEvent) => void) 
       audio.pause();
       resumeTimer = window.setTimeout(resume, ms);
     },
-    close: () => {
-      forgetResume();
-      audio?.pause();
-      audio?.removeAttribute("src");
-      dispatch({ type: "closed" });
+    close,
+    /** Closes the player only if this track is the loaded one. */
+    release: (id: string) => {
+      if (id === trackId) close();
     },
     dispose: () => {
       forgetResume();
+      window.clearInterval(clock);
       audio?.pause();
       audio = undefined;
     },

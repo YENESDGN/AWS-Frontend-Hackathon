@@ -144,8 +144,8 @@ Değerlendirme üç satırla biter: ne çalışıyor, ne eksik kaldı, sonraki f
 | 1 | Tamam | `/kesfet`: ortada sürüklenen radyo düğmeli ve sesli frekans ayarı, arama, şehir, karışık akış, kaydet ve takip. Değişen: sanatçı ve şarkılar tek rastgele akışta, radar ve yeni çıkanlar sıralama seçeneği. Tarayıcıda 320-1280 piksel denendi |
 | 2 | Tamam | Mini oynatıcı, `Dinle` düğmeleri, türe göre 20 sn demo döngüleri (`npm run audio`), `intent-state`. Şarkı çalarken frekans ayarlanırsa şarkı durur ve sonra devam eder. Ses kulakla ve gerçek telefonda denenmedi |
 | 3 | Tamam | `/grup-bul`: 8 demo ilan, dört filtre, `scoreMatch` ile uyum, boş koltuklu kadro, katılım isteği ve ilan kaydetme. İlan oluşturma yapılmadı. Gerçek telefonda denenmedi |
-| 4 | Başlamadı | |
-| 5 | Başlamadı | |
+| 4 | Tamam | `/duet`: üç demo düet, rol dağıtımı, ses içinde dört vuruşluk sayım, akor ve ölçü takibi, duraklat, başa al. Sayfadan çıkınca susar. Arayüz bilerek sade. İki kişiyle ve gerçek telefonda denenmedi |
+| 5 | Tamam | Her düette vokal rolü, ayrı dosyada partisyon (`model/parts.ts`), iki panel: şimdi sen, hazırlan, bekle. Mini oynatıcı bu sayfada gizli. İki kişiyle ve gerçek telefonda denenmedi |
 | 6 | Başlamadı | |
 | 7 | Başlamadı | |
 

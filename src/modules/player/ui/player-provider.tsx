@@ -22,6 +22,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     interrupt: controller.interrupt,
     seek: controller.seek,
     close: controller.close,
+    release: controller.release,
   };
 
   return (
