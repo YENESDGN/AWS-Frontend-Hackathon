@@ -1,3 +1,4 @@
+import { hash } from "@/shared/lib/hash";
 import type { CityId, GenreId } from "@/shared/music/vocabulary";
 import { filterArtists, foldText, newReleases, undergroundRadar } from "./discover";
 import type { Artist, Song } from "./types";
@@ -29,10 +30,6 @@ const songItems = (
     return isMatch ? [{ kind: "song" as const, id: `song:${song.id}`, artist, song }] : [];
   });
 };
-
-// FNV-1a: a small, stable hash so one seed always gives one order.
-const hash = (text: string): number =>
-  [...text].reduce((value, char) => Math.imul(value ^ char.charCodeAt(0), 16777619) >>> 0, 2166136261);
 
 /** Seeded shuffle. Items keep their relative order when a filter removes others. */
 export const shuffle = <T extends Readonly<{ id: string }>>(items: readonly T[], seed: number): readonly T[] =>

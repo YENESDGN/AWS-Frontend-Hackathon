@@ -55,6 +55,14 @@ test("songs repeat only after the whole pool was heard", () => {
   assert.deepEqual(idsOf(candidatePool({ songs, preferredGenres: ["rock"], discoveries })), ["b", "c"]);
 });
 
+test("a picked genre wins over the comfort zone, and its songs also run out before repeating", () => {
+  const input = { songs, preferredGenres: ["rock" as const], genre: "rock" as const };
+  const rock = songs.filter(({ genre }) => genre === "rock");
+  assert.deepEqual(candidatePool({ ...input, discoveries: [] }), rock);
+  const heard = rock.map(({ id }) => ({ songId: id, day: "2026-12-12" }));
+  assert.deepEqual(candidatePool({ ...input, discoveries: heard }), rock);
+});
+
 test("loving every genre leaves an empty pool instead of an error", () => {
   const input = { songs, preferredGenres: GENRES.map(({ id }) => id), discoveries: [] };
   assert.deepEqual(candidatePool(input), []);

@@ -20,7 +20,7 @@ export function HighlightWave({ isRevealed, time }: HighlightWaveProps) {
         return (
           <span
             key={index}
-            className={`flex-1 rounded-full transition-all intent-guidance ${isHot ? (second < time ? "bg-ink" : "bg-accent") : "bg-ink/25"}`}
+            className={`flex-1 transition-all intent-guidance ${isHot ? (second < time ? "bg-acid" : "bg-ember") : "bg-ink/30"}`}
             style={{ height: `${height}%` }}
           />
         );

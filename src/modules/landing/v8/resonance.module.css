@@ -1,29 +1,3 @@
-@font-face {
-  font-family: oswald;
-  src: url("./oswald-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: oswald;
-  src: url("./oswald-latin-ext-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-  unicode-range: U+0100-024F;
-}
-@font-face {
-  font-family: caveat;
-  src: url("./caveat-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: caveat;
-  src: url("./caveat-latin-ext-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-  unicode-range: U+0100-024F;
-}
 .stage {
   --red: #ff4059;
   --enter: var(--intent-duration-guidance, 480ms);
@@ -413,54 +387,7 @@
 .stage:is([data-step="2"], [data-step="3"]) p {
   margin-left: 0;
 }
-.graph {
-  position: absolute;
-  animation: appear var(--enter) both;
-  pointer-events: none;
-}
-.face {
-  background-image: url("./portraits.webp");
-}
 
-.graph {
-  width: min(56vw, 115svh);
-  aspect-ratio: 1.95;
-  top: 50%;
-  right: 30%;
-  translate: 50% -50%;
-}
-.graph svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: #ff305c;
-  stroke-width: 0.32;
-  filter: drop-shadow(0 0 3px #ff234d);
-}
-.graph .face {
-  position: absolute;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background-size: 400%;
-  box-shadow:
-    0 0 0 3px #180d14,
-    0 0 0 4px #ff5474,
-    0 0 20px #f0134466;
-}
-.spark {
-  stroke: #ffe6df;
-  stroke-width: 0.5;
-  stroke-dasharray: 10 90;
-  animation: currentFlow calc(5 * var(--move)) linear infinite;
-}
-@keyframes currentFlow {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
 @media (max-width: 760px) {
   .stage:is([data-step="2"], [data-step="3"]) .content {
     width: 96%;
@@ -476,17 +403,7 @@
     font-size: 15px;
     max-width: 39ch;
   }
-  .graph {
-    position: relative;
-    inset: auto;
-    translate: none;
-    margin: auto;
-  }
 
-  .graph {
-    width: min(92vw, 65svh);
-    aspect-ratio: 1.55;
-  }
   .stage:is([data-step="2"], [data-step="3"]) footer {
     padding-block: 6px;
   }
@@ -511,14 +428,14 @@
   mix-blend-mode: screen;
 }
 .stage h1 {
-  font-family: oswald, Impact, sans-serif;
+  font-family: var(--font-oswald), Impact, sans-serif;
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.12;
 }
 .stage em {
   font:
-    700 1.12em/1 caveat,
+    700 1.12em/1 var(--font-caveat),
     cursive;
   display: inline-block;
   transform: rotate(-4deg);
@@ -536,7 +453,7 @@
 }
 .stage .logo {
   font:
-    700 24px oswald,
+    700 24px var(--font-oswald),
     sans-serif;
   outline-color: #decba9;
   background: #141414;
@@ -546,7 +463,7 @@
 }
 .stage .primary {
   font:
-    700 18px oswald,
+    700 18px var(--font-oswald),
     sans-serif;
   letter-spacing: 0.02em;
   padding: 14px 24px;
@@ -560,36 +477,13 @@
   transform: rotate(2deg);
   color: #17120e;
   background: #e7d7b5;
-  clip-path: polygon(
-    0 3%,
-    100% 0,
-    98% 15%,
-    100% 30%,
-    98% 65%,
-    100% 100%,
-    0 97%,
-    2% 70%,
-    0 52%,
-    2% 36%
-  );
+  clip-path: var(--shape-tape);
 }
 .content p {
   color: #e3dace;
 }
 .stage:is([data-step="2"], [data-step="3"]) h1 {
   font-size: 4.8vw;
-}
-.graph .face {
-  filter: grayscale(1) sepia(0.3) contrast(1.12);
-  outline: 1px dashed #27201b;
-  outline-offset: 2px;
-  box-shadow:
-    0 0 0 5px #e3ceaa,
-    0 6px 10px #000;
-}
-.graph svg {
-  stroke: #ff6344;
-  filter: drop-shadow(0 0 3px #f53522);
 }
 .stage .primary:focus-visible,
 .stage .logo:focus-visible {
@@ -629,12 +523,6 @@
     background-size: auto 63%;
     background-position: 52% top;
     mask-image: linear-gradient(black 30%, transparent 64%);
-  }
-  .graph .face {
-    box-shadow:
-      0 0 0 3px #e3ceaa,
-      0 4px 9px #000;
-    outline-offset: 1px;
   }
 }
 
@@ -684,11 +572,6 @@
   gap: 5px;
   opacity: 0.61;
   filter: saturate(0.66) sepia(0.22);
-}
-.tiles i {
-  aspect-ratio: 1;
-  background: url("./albums.webp") 0 0/400% 400%;
-  box-shadow: 0 2px 6px #0009;
 }
 .wall::after {
   content: "";
@@ -768,36 +651,7 @@
   background:
     radial-gradient(#14091cc9 1px, transparent 1.5px) 0 0/5px 5px,
     #f46428;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    98% 3%,
-    99% 5%,
-    97% 6%,
-    98% 9%,
-    96% 10%,
-    95% 18%,
-    93% 20%,
-    94% 22%,
-    91% 27%,
-    92% 32%,
-    88% 37%,
-    89% 40%,
-    86% 47%,
-    87% 49%,
-    85% 54%,
-    85% 58%,
-    82% 67%,
-    83% 68%,
-    80% 71%,
-    81% 73%,
-    78% 77%,
-    79% 81%,
-    75% 86%,
-    76% 88%,
-    71% 100%,
-    0 100%
-  );
+  clip-path: var(--shape-torn);
 }
 .paper:after {
   background:
@@ -833,26 +687,6 @@
 .stage em {
   text-shadow: 2px 2px #130d18;
   color: #ff8046;
-}
-.stage em:after {
-  content: "";
-  position: absolute;
-  left: 3%;
-  bottom: -5%;
-  width: 95%;
-  height: 9%;
-  background: currentColor;
-  clip-path: polygon(
-    0 46%,
-    25% 8%,
-    90% 0,
-    100% 29%,
-    47% 48%,
-    78% 79%,
-    17% 65%,
-    4% 99%,
-    9% 63%
-  );
 }
 .stage .label {
   background: radial-gradient(
@@ -897,24 +731,6 @@
 .stage[data-step="1"] .record,
 .stage[data-step="1"] .label {
   animation-play-state: paused;
-}
-.stage .graph svg {
-  stroke: var(--acid);
-}
-.stage .graph .face {
-  outline: 2px dashed #191026;
-  outline-offset: -3px;
-  box-shadow:
-    0 0 0 4px #fffae0,
-    4px 6px #160c1e;
-}
-.stage .graph .face:nth-child(3n) {
-  border-radius: 1px;
-  transform: rotate(-9deg);
-}
-.stage .graph .face:nth-child(4n) {
-  border-radius: 1px;
-  transform: rotate(8deg);
 }
 .stage .login input {
   color: white;
@@ -1160,14 +976,14 @@
   position: absolute;
   bottom: 7%;
   left: -6%;
-  font: 700 min(2vw, 3.2svh) oswald;
+  font: 700 min(2vw, 3.2svh) var(--font-oswald);
   background: var(--acid);
   padding: 1% 6%;
   transform: rotate(-4deg);
   text-transform: uppercase;
 }
 .caption {
-  font: 700 min(2.7vw, 4.2svh)/1.3 caveat;
+  font: 700 min(2.7vw, 4.2svh)/1.3 var(--font-caveat);
   white-space: nowrap;
   margin-top: 3%;
 }
@@ -1246,4 +1062,18 @@
 }
 .stage nav button:hover:after {
   background-color: var(--acid);
+}
+
+/* 44 px touch targets. */
+.stage footer > button,
+.stage header > div button,
+.stage .picks button,
+.stage nav .pause {
+  min-height: 44px;
+}
+.stage nav button {
+  min-height: 44px;
+}
+.stage nav .pause {
+  width: 44px;
 }

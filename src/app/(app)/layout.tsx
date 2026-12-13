@@ -1,19 +1,11 @@
 import { AppHeader } from "@/shared/ui/app-header";
-
-// Only finished pages are listed. Add a line here when a page ships.
-const NAV_ITEMS = [
-  { href: "/kesfet", label: "Keşfet" },
-  { href: "/gunun-plagi", label: "Günün Plağı" },
-  { href: "/grup-bul", label: "Grup Bul" },
-  { href: "/duet", label: "Düet" },
-  { href: "/topluluklar", label: "Topluluklar" },
-] as const;
+import { NAV_ITEMS } from "../navigation";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
-    <>
-      <AppHeader items={NAV_ITEMS} />
-      <main className="mx-auto w-full max-w-5xl px-4 py-6 md:px-6 md:py-10">{children}</main>
-    </>
+    <div className="overflow-x-clip pb-(--tab-bar)">
+      <AppHeader items={NAV_ITEMS} homeHref={NAV_ITEMS[0].href} />
+      <main className="mx-auto w-full max-w-6xl px-4 pt-5 pb-12 md:px-6 md:pt-8">{children}</main>
+    </div>
   );
 }

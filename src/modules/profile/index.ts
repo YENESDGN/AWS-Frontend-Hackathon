@@ -1,6 +1,7 @@
 export { useLibrary } from "./hooks/use-library";
 export { useProfile } from "./hooks/use-profile";
 export {
+  demoProfile,
   playsMusic,
   ROLES,
   type DraftResult,

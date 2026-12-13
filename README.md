@@ -60,11 +60,13 @@ Bileşenler hesap yapmaz ve LocalStorage'a dokunmaz, bu hook'ları çağırır:
 |---|---|
 | `useProfile()` | `profile`, `submitDraft(cevaplar)`, `startDemo()`, `resetProfile()` |
 | `useLibrary()` | `savedSongIds`, `followedArtistIds`, `toggleSaved(id)`, `toggleFollowed(id)` |
-| `useDailySpin()` | `status` (`loading`, `ready`, `empty`, `completed`), `history`, `spin()`, `skipToNextDay()` |
+| `useDailySpin()` | `status` (`loading`, `ready`, `completed`), `history`, `spin(tür?)`, `skipToNextDay()` |
 | `useMatches()` | `matches` (skora göre sıralı, gerekçeli), `requestedIds`, `toggleRequest(id)` |
 | `usePlayer()` | `playback`, `play(track)`, `seek(saniye)`, `interrupt(ms)`, `close()`, `release(trackId)` |
 
 `catalog` hook değil veri ve fonksiyon verir: `artists`, `songs`, `filterArtists`, `undergroundRadar`, `newReleases`.
+
+Başka sayfaya girecek hazır parçalar: `FeedPost` ve `Sleeve` (catalog), `BandPost` (band-finder), `DuetPost` (duet), `CommunityPicks` (community), `PeoplePicks` (match), `DailyRecord` (daily-spin). `home` modülü bunları tek akışta dizer.
 
 - `isReady` yanlışken veya `status` `loading` iken iskelet gösterilir, çünkü sunucu kullanıcının kayıtlarını bilmez.
 - Kaydeden fonksiyonlar tarayıcı kaydı reddederse `false` döndürür.

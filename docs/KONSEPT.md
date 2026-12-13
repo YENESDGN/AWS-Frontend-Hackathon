@@ -8,15 +8,15 @@ Bağımsız müzisyenleri, dinleyicileri ve grupları buluşturan müzik toplulu
 
 ## Görsel kimlik
 
-Underground müzik kültürü, vintage plak ve modern editoryal tasarım. Serif başlık, sans-serif arayüz, hafif gren, ölçülü bordo ışık. Logo: ses dalgası detaylı plak. Genel dashboard şablonu ve aşırı gradyan yok.
+Konser afişi ve fanzin kolajı, landing page ile aynı dil. Dar ve kalın Oswald başlık, kaymış ikinci baskı gölgesi, yanında fırça çizgili Caveat el yazısı. Dikişli etiket düğmeler, yırtık turuncu kâğıt, noktalı baskı, bant, polaroid ve plak. Gövde metni Hanken Grotesk.
 
-| Renk | Kod | Koyu zeminde kontrast |
+| Renk | Kod | Kullanım |
 |---|---|---|
-| Ana zemin / ikincil zemin | `#100C0E` / `#23191E` | |
-| Metin | `#EFE1D3` | 15,2 |
-| Soluk metin | `#A69A9E` | 7,2 |
-| İkincil vurgu | `#CB9BA8` | 8,1 |
-| Ana vurgu (bordo) | `#872C42` | 2,3: yazı ve ikonda kullanılmaz, dolgu olur. Üstüne `#EFE1D3` yazılır (6,6) |
+| Zemin / panel | `#100D16` / `#20162B` | Gece, altında teal ve lacivert ışık |
+| Metin / soluk metin | `#FFF1D3` / `#C6B8AB` | Koyu zeminde |
+| Asit sarısı | `#E2FF60` | Ana düğme ve seçili durum, üstüne koyu yazı |
+| Turuncu yazı / turuncu kâğıt | `#FF8A52` / `#F46428` | El yazısı koyu zeminde, kâğıt dolgu olarak |
+| Krem kâğıt / kâğıtta turuncu | `#F5E7C6` / `#A5360C` | İlan ve polaroid, üstündeki uyarı yazısı |
 
 ## Özellikler
 

@@ -35,3 +35,6 @@ export const filterCommunities = (
 
 export const memberCount = ({ id, members }: Community, joinedIds: readonly string[]): number =>
   members + (joinedIds.includes(id) ? 1 : 0);
+
+export const biggestFirst = (items: readonly Community[]): readonly Community[] =>
+  items.toSorted((a, b) => b.members - a.members);

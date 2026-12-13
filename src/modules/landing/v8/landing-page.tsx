@@ -1,27 +1,24 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { artists, Sleeve, songs } from "@/modules/catalog";
 import { animateRoad } from "./music-road";
 import s from "./resonance.module.css";
 
 const scenes = ["Başlangıç", "Günün plağı", "Sanatçılar", "Topluluk", "Giriş"];
-function portraitPosition(index: number) {
-  return (
-    ((index % 4) * 100) / 3 + "% " + (Math.floor(index / 4) * 100) / 3 + "%"
-  );
-}
+const TILES = 48;
 
+/** Covers of the app's own fictional songs, in a fixed scattered order. */
 function ArtistWall() {
   return (
     <div className={s.wall} aria-hidden="true">
       <div className={s.tiles}>
-        {[
-          8, 11, 5, 12, 14, 10, 15, 0, 7, 6, 1, 9, 13, 4, 3, 2, 12, 2, 14, 11,
-          0, 10, 5, 1, 15, 7, 6, 4, 3, 9, 8, 13, 6, 0, 10, 9, 15, 4, 14, 7, 12,
-          3, 5, 11, 1, 8, 2, 13,
-        ].map((cover, i) => (
-          <i key={i} style={{ backgroundPosition: portraitPosition(cover) }} />
-        ))}
+        {Array.from({ length: TILES }, (_, i) => {
+          const song = songs[(i * 7 + Math.floor(i / songs.length) * 5) % songs.length];
+          const artist = artists.find(({ id }) => id === song.artistId);
+          return <Sleeve key={i} title={song.title} artist={artist?.name ?? ""} genre={song.genre} />;
+        })}
       </div>
     </div>
   );
@@ -89,31 +86,26 @@ function LightRoad({ fromVinyl }: { fromVinyl: boolean }) {
   return <canvas className={s.road} ref={canvas} aria-hidden="true" />;
 }
 
-function DemoLogin() {
-  const [provider, setProvider] = useState("");
-  if (provider)
-    return (
-      <div role="status">
-        <p>{provider} ile demo girişi tamamlandı.</p>
-        <button onClick={() => setProvider("")}>Giriş seçeneklerine dön</button>
-      </div>
-    );
+function DemoLogin({ homeHref }: { homeHref: string }) {
+  const router = useRouter();
+  const enter = () => router.push(homeHref);
   return (
     <form
       className={s.login}
       onSubmit={(event) => {
         event.preventDefault();
-        setProvider("E-posta");
+        enter();
       }}
     >
       {["Spotify", "Apple Music"].map((name) => (
-        <button key={name} type="button" onClick={() => setProvider(name)}>
+        <button key={name} type="button" onClick={enter}>
           {name} ile devam et
         </button>
       ))}
       <input
         aria-label="E-posta adresi"
         type="email"
+        autoComplete="email"
         placeholder="E-posta adresin"
         required
       />
@@ -123,7 +115,8 @@ function DemoLogin() {
   );
 }
 
-export function LandingPage() {
+/** `homeHref` is where the demo login leads. */
+export function LandingPage({ homeHref }: { homeHref: string }) {
   const [step, setStep] = useState(0);
 
   const [paused, setPaused] = useState(false);
@@ -265,23 +258,23 @@ export function LandingPage() {
       <br />
       Yeni müzikler.
       <br />
-      <em>Senin frekansın.</em>
+      <em className="brush">Senin frekansın.</em>
     </>,
     <>
-      Her gün <em>başka bir ses.</em>
+      Her gün <em className="brush">başka bir ses.</em>
     </>,
     <>
       İlk dinleyenlerden
       <br />
-      <em>sen ol.</em>
+      <em className="brush">sen ol.</em>
     </>,
     <>
       Dün kulaklığında.
       <br />
-      <em>Bugün düetinde.</em>
+      <em className="brush">Bugün düetinde.</em>
     </>,
     <>
-      Şimdi sıra <em>sende.</em>
+      Şimdi sıra <em className="brush">sende.</em>
     </>,
   ];
   const copy = [
@@ -361,7 +354,7 @@ export function LandingPage() {
           </h1>
           {step < 4 && <p>{copy[step]}</p>}
           {step === 4 ? (
-            <DemoLogin />
+            <DemoLogin homeHref={homeHref} />
           ) : step === 0 ? (
             <button className={s.primary} onClick={() => go(1)}>
               Yolculuğa başla <span>↓</span>

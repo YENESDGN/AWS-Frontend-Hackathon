@@ -20,6 +20,10 @@
   --intent-duration-state: 1.8s;
   --intent-ease-state: linear;
 
+  /* Durum, tek seferlik: çevrilen plak yavaşlayıp durur */
+  --intent-duration-spin: 2.2s;
+  --intent-ease-spin: cubic-bezier(0.12, 0.8, 0.2, 1);
+
   --animate-record: record var(--intent-duration-state) linear infinite;
   @keyframes record {
     to {
@@ -33,6 +37,7 @@
     --intent-duration-feedback: 1ms;
     --intent-duration-guidance: 1ms;
     --intent-duration-continuity: 1ms;
+    --intent-duration-spin: 1ms;
   }
 
   /* Sonsuz animasyon 1ms ile titrer; tamamen durur. */

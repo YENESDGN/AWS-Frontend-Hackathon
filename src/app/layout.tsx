@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Besley, Hanken_Grotesk } from "next/font/google";
+import { Caveat, Hanken_Grotesk, Oswald } from "next/font/google";
 import { PlayerProvider } from "@/modules/player";
 import "./globals.css";
 
 // latin-ext carries ğ, ş, ı and İ.
-const besley = Besley({ subsets: ["latin", "latin-ext"], variable: "--font-besley" });
+const oswald = Oswald({ subsets: ["latin", "latin-ext"], variable: "--font-oswald" });
+const caveat = Caveat({ subsets: ["latin", "latin-ext"], variable: "--font-caveat" });
 const hanken = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-hanken" });
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className={`${besley.variable} ${hanken.variable}`}>
+    <html lang="tr" className={`${oswald.variable} ${caveat.variable} ${hanken.variable}`}>
       <body>
         <PlayerProvider>{children}</PlayerProvider>
       </body>

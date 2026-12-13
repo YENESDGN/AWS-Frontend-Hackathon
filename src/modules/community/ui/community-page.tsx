@@ -1,37 +1,26 @@
 "use client";
 
-import { Check, Plus } from "lucide-react";
 import { useState } from "react";
-import { isArrayOf, isString, toggle } from "@/shared/lib/collections";
-import type { StoredValue } from "@/shared/lib/stored-value";
-import { useStoredValue } from "@/shared/lib/use-stored-value";
 import { GENRES, labelOf } from "@/shared/music/vocabulary";
 import { Button } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/empty-state";
+import { GenreArt } from "@/shared/ui/genre-art";
+import { PageTitle } from "@/shared/ui/page-title";
 import { SelectField } from "@/shared/ui/select-field";
+import { useMemberships } from "../hooks/use-memberships";
 import { communities, filterCommunities, memberCount, type CommunityFilter } from "../model/communities";
-
-// Demo interaction: membership stays in this browser.
-const JOINED: StoredValue<readonly string[]> = {
-  key: "resonance:communities",
-  initial: [],
-  isValid: isArrayOf(isString),
-};
+import { JoinButton } from "./join-button";
 
 export function CommunityPage() {
   const [filter, setFilter] = useState<CommunityFilter>({});
-  const [hasStorageError, setStorageError] = useState(false);
-  const { value: joinedIds, isReady, update } = useStoredValue(JOINED);
+  const { joinedIds } = useMemberships();
   const found = filterCommunities(communities, filter, joinedIds);
 
   return (
-    <div className="flex flex-col gap-5">
-      <div>
-        <h1 className="font-display text-3xl font-semibold">Topluluklar</h1>
-        <p className="mt-1 text-sm text-muted">
-          Türüne göre bir topluluğa katıl. Topluluklar ve üye sayıları örnek veridir, katılım demodur.
-        </p>
-      </div>
+    <div className="@container flex flex-col gap-6">
+      <PageTitle title="Topluluklar" note="yalnız çalma.">
+        Türüne göre bir topluluğa katıl. Topluluklar ve üye sayıları örnek veridir, katılım demodur.
+      </PageTitle>
 
       <div className="flex flex-wrap items-end gap-3">
         <SelectField
@@ -49,39 +38,35 @@ export function CommunityPage() {
         </Button>
       </div>
 
-      <p role="status" className="text-sm text-muted">
-        {found.length} topluluk
-        {hasStorageError && " · Tarayıcı kaydı reddetti, seçimin saklanamadı."}
-      </p>
-
-      {found.length === 0 ? (
-        <EmptyState title="Burada topluluk yok." hint="Filtreleri temizleyip birine katıl." onClear={() => setFilter({})} />
-      ) : (
-        <ul className="grid gap-3 md:grid-cols-2">
-          {found.map((community) => {
-            const isJoined = joinedIds.includes(community.id);
-            return (
-              <li key={community.id} className="flex flex-col items-start gap-2 rounded-xl border border-ink/15 bg-panel p-4">
-                <h2 className="font-display text-xl font-semibold">{community.name}</h2>
-                <p className="text-sm text-muted">
-                  {labelOf(GENRES)(community.genre)} · {memberCount(community, joinedIds)} üye
+      <section aria-label="Topluluk listesi" className="flex flex-col gap-3">
+        <h2 role="status" className="font-mono text-sm font-bold">
+          {found.length} topluluk
+        </h2>
+        {found.length === 0 ? (
+          <EmptyState title="Burada topluluk yok." hint="Filtreleri temizleyip birine katıl." onClear={() => setFilter({})} />
+        ) : (
+          <ul className="grid gap-4 @3xl:grid-cols-2">
+            {found.map((community) => (
+              // A concert ticket: print on the left, the count on the stub.
+              <li key={community.id} className="flex rounded-[3px] border border-ink/20 bg-panel/85">
+                <GenreArt genre={community.genre} seed={community.id} className="w-20 shrink-0 @lg:w-32" />
+                <div className="flex min-w-0 flex-1 flex-col items-start gap-1 p-4">
+                  <h3 className="font-display text-2xl leading-tight font-bold tracking-tight wrap-anywhere">{community.name}</h3>
+                  <p className="font-mono text-sm font-bold text-muted">{labelOf(GENRES)(community.genre)}</p>
+                  <p className="mb-3 text-sm">{community.about}</p>
+                  <div className="mt-auto flex flex-wrap items-center gap-2">
+                    <JoinButton community={community} />
+                  </div>
+                </div>
+                <p className="flex w-16 shrink-0 flex-col items-center justify-center border-l-2 border-dashed border-ink/30 text-center @lg:w-24">
+                  <span className="font-display text-2xl font-bold tabular-nums @lg:text-3xl">{memberCount(community, joinedIds)}</span>
+                  <span className="font-mono text-xs font-bold">üye</span>
                 </p>
-                <p className="text-sm">{community.about}</p>
-                <Button
-                  className="mt-auto"
-                  variant={isJoined ? "quiet" : "solid"}
-                  aria-label={`${community.name}: ${isJoined ? "Ayrıl" : "Katıl"}`}
-                  disabled={!isReady}
-                  onClick={() => setStorageError(!update(toggle(community.id)))}
-                >
-                  {isJoined ? <Check size={16} /> : <Plus size={16} />}
-                  {isJoined ? "Ayrıl" : "Katıl"}
-                </Button>
               </li>
-            );
-          })}
-        </ul>
-      )}
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

@@ -2,33 +2,38 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Vinyl } from "./vinyl";
+import type { ReactNode } from "react";
+import { LOGO_CLASS, LogoMark } from "./logo";
 
-type NavItem = Readonly<{ href: string; label: string }>;
+type NavItem = Readonly<{ href: string; label: string; icon: ReactNode }>;
 
-export function AppHeader({ items }: { items: readonly NavItem[] }) {
+/** One menu: a tab bar under the thumb on phones, a row beside the logo from md up. */
+export function AppHeader({ items, homeHref }: Readonly<{ items: readonly NavItem[]; homeHref: string }>) {
   const pathname = usePathname();
 
   return (
-    <header className="border-b border-ink/15 bg-panel">
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 px-4 py-2 md:px-6">
-        <Link href="/" className="flex min-h-11 items-center gap-2 font-display text-lg font-semibold tracking-wide">
-          <Vinyl className="size-8" labelClassName="fill-accent" />
-          RESONANCE
-        </Link>
-        <nav aria-label="Ana menü" className="flex flex-wrap gap-1">
-          {items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-              className="flex min-h-11 items-center rounded-full px-3 md:px-4 text-sm font-semibold text-muted transition-colors intent-feedback hover:text-ink aria-[current=page]:bg-wine aria-[current=page]:text-ink"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-5 md:px-6">
+      <Link href={homeHref} className={LOGO_CLASS}>
+        <LogoMark />
+        resonance
+      </Link>
+      <nav
+        data-tab-bar
+        aria-label="Ana menü"
+        className="fixed inset-x-0 bottom-0 z-30 grid h-(--tab-bar) auto-cols-fr grid-flow-col border-t border-ink/25 bg-ground md:static md:flex md:h-auto md:gap-2 lg:gap-4 md:border-0 md:bg-transparent"
+      >
+        {items.map(({ href, label, icon }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={pathname.startsWith(href) ? "page" : undefined}
+            className="flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 font-display text-[0.6875rem] text-muted transition-colors intent-feedback hover:text-ink aria-[current=page]:text-acid md:border-b-2 md:border-ink/25 md:px-1 md:font-mono md:text-xs md:font-bold md:whitespace-nowrap lg:text-sm md:text-ink md:hover:border-ink md:aria-[current=page]:border-acid"
+          >
+            <span className="md:hidden">{icon}</span>
+            {label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

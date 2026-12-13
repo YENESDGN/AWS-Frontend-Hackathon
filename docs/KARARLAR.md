@@ -11,7 +11,7 @@ Neyi neden seçtiğimizin kaydı. Kurallar [README](../README.md), güncel durum
 | Referans görsel | Brief'te anılıyor, henüz elimize ulaşmadı |
 | Teslim saati | `PRODUCT.md` 11:05'te 4 saat kaldığını yazıyor, yani 15:05 civarı. Teyit edilmedi |
 | Erişilebilirlik puanı | `PRODUCT.md` puanlandığını yazıyor. Teyit edilmedi |
-| AWS servisi | Öneri Amplify: Git'ten deploy ve önizleme var, Next.js 16.2 ve üzerini tavsiye ediyor. Denenmedi. AWS hesabı ve AWS CLI gerekiyor |
+| AWS servisi | Öneri Amplify: Git'ten deploy ve önizleme var, Next.js 16.2 ve üzerini tavsiye ediyor. Denenmedi. AWS hesabı ve AWS CLI gerekiyor. Git bağlamadan da olur: `next.config.ts` içinde `output: "export"`, `trailingSlash: true` ve `cacheComponents` ile `partialPrefetching` kapalıyken çıkan `out/` klasörü düz dosya sunucusunda çalıştı, AWS'de denenmedi |
 
 ## Alınan kararlar
 
@@ -20,17 +20,22 @@ Neyi neden seçtiğimizin kaydı. Kurallar [README](../README.md), güncel durum
 | Konsept: RESONANCE | Ekip seçti. Özeti [KONSEPT.md](KONSEPT.md) dosyasında |
 | Kapsam: landing, Daily Spin, Frequency Match, Discover, Music Player, Band Finder, Duets, Communities | Sıra [PLAN.md](../PLAN.md) dosyasında. Süre yetmezse sondan vazgeçilir, bitmeyen sayfa menüde görünmez |
 | İş bölümü: Discover, Band Finder, Communities, Duets, Music Player ve ortak temel YENESDGN'de | Ekip böyle paylaştı. Ortak temeli tek kişi yazınca renk ve düğmeler çakışmaz |
-| Discover: frekans kadranı ve sanatçı ile şarkıların tek rastgele akışı. Başlık Besley, arayüz Hanken Grotesk | Ekip kadranı seçti. Yazı tipleri `latin-ext` destekler |
+| Discover: frekans kadranı ve sanatçı ile şarkıların tek rastgele akışı. Arayüz yazısı Hanken Grotesk | Ekip kadranı seçti. Yazı tipleri `latin-ext` destekler |
 | Frekans ayarında cızırtı ve türe özgü kısa müzik, Web Audio ile üretilir, kapatılabilir | Ekip istedi. Ses dosyası ve lisans gerektirmez |
 | Demo şarkılar radyo melodilerinden üretilip `public/audio/` içine yazılır. Şarkı çalarken frekans ayarlanırsa şarkı durur, sonra devam eder | Notalar tek yerde kalır, iki ses üst üste binmez |
-| Arayüz şimdilik sade tutulur, görsel iş mantık oturunca ele alınır | Ekip istedi |
 | Düet sayımı ses dosyasının içindedir, ekran oynatma saatini izler | Sayım, akor ve partisyon tek saate bağlı kalır, duraklatınca kaymaz |
 | Her düette bir vokal rolü, sözler ekranda okunur ve bu demo için yazılmıştır. Sese insan sesi eklenmez | Ekip vokal istedi, vokali kullanıcı canlı söyler |
 | Günün Plağı ayrı sayfadır, şarkının 8–16. saniyesini çalar, Spotify ve YouTube Music arama sayfasına yönlendirir | Ekip istedi. Şarkılar kurgusal, gerçek dinlenme verisi ve parça bağlantısı yok |
 | Faz faz ilerleme, her faz sonunda değerlendirme | Paradigmalardan sapma erken görülür |
 | Duets: iki kişi aynı anda canlı çalar, backtrack ve partisyon ayrı iki dosyadır | Ekip böyle tanımladı. Birleşik kayıt yok. Önce backtrack yapılır |
-| Modüller: `landing`, `catalog`, `profile`, `daily-spin`, `match`, `player`, `band-finder`, `duet`, `community` | `catalog` sanatçı, şarkı ve Discover'ı; `profile` tercih, kayıt ve takibi tutar |
-| `/` landing page, uygulama Discover ile açılır, ayrı dashboard yok | Jüri landing page bekliyor |
+| Modüller: `landing`, `catalog`, `profile`, `daily-spin`, `match`, `player`, `band-finder`, `duet`, `community`, `home` | `catalog` sanatçı, şarkı ve Discover'ı; `profile` tercih, kayıt ve takibi tutar |
+| `/` landing page, demo girişi `/ana-sayfa` akışını açar | Ekip istedi: LinkedIn, Reddit, Facebook gibi. Girmeyen tanıtımı, giren akışı görür. Jüri landing page bekliyor |
+| Ana sayfa akışını `home` modülü dizer, her gönderi kendi modülünün bileşenidir | Yeni modül kendi gönderisini getirir, akış içini bilmez |
+| Kaydırmaya bağlı geçiş yok, akış "Daha fazla göster" ile uzar | Ekip sürekli kaydırma geçişlerini yorucu buldu |
+| Görsel dil landing v8'den gelir: Oswald, Caveat, asit sarısı etiket, turuncu yırtık kâğıt, bant | Ekip istedi. Renkler ve şekiller `globals.css` içinde tek yerde |
+| Kapaklar türe göre kodla çizilir (`GenreArt`, `Sleeve`), gerçek albüm kapağı kullanılmaz | Gerçek kapakların hakkı sahiplerinde, sanatçılarımız kurgusal |
+| Keşfet'te sonuçlar Instagram gibi kare ızgara, radyo ve filtreler kenar çubuğunda | Ekip istedi, içerik öne çıkar |
+| Günün Plağı rastgele veya türü seçilerek çevrilir | Ekip istedi. Seçilen tür, alışılanın dışı kuralının önüne geçer |
 | 4 kısa başlangıç sorusu ve hazır demo profili | Giriş sistemi yok, ama Daily Spin ve uyum skoru tercih bilgisi istiyor |
 | "Demo: yeni güne geç" düğmesi | Günde tek çevirme kuralıyla jüri ikinci kez deneyemez |
 | Her modül kendi verisini LocalStorage'da tutar, Context yalnızca oynatıcıda | Modüller ortak state üzerinden birbirine bağlanmaz |

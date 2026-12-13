@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePlayer } from "@/modules/player";
 import { GENRES, labelOf } from "@/shared/music/vocabulary";
 import { Button } from "@/shared/ui/button";
+import { PageTitle } from "@/shared/ui/page-title";
 import { cueStateAt } from "../model/cues";
 import { duets } from "../model/duets";
 import { parts } from "../model/parts";
@@ -37,13 +38,10 @@ export function DuetPage() {
   useEffect(() => () => release(track.id), [release, track.id]);
 
   return (
-    <div className="flex flex-col gap-5">
-      <div>
-        <h1 className="font-display text-3xl font-semibold">Düet</h1>
-        <p className="mt-1 text-sm text-muted">
-          İki kişi aynı ekranın karşısında, aynı altyapının üstüne canlı çalar. Kayıt yapılmaz. Sesler demodur.
-        </p>
-      </div>
+    <div className="flex flex-col gap-6">
+      <PageTitle title="Düet" note="ikinci sesi sen söyle.">
+        İki kişi aynı ekranın karşısında, aynı altyapının üstüne canlı çalar. Kayıt yapılmaz. Sesler demodur.
+      </PageTitle>
 
       <div role="group" aria-label="Düet seç" className="flex flex-wrap gap-2">
         {duets.map((option) => (
@@ -53,7 +51,7 @@ export function DuetPage() {
         ))}
       </div>
 
-      <p className="text-sm text-muted">
+      <p className="font-mono text-sm font-bold">
         {labelOf(GENRES)(duet.genre)} · {duet.bpm} BPM · {duet.bars} ölçü
       </p>
 
@@ -71,7 +69,7 @@ export function DuetPage() {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-3 pt-1">
           <Button variant="solid" onClick={toggle}>
             {isPlaying ? <Pause size={16} /> : <Play size={16} />}
             {isPlaying ? "Duraklat" : startLabel}

@@ -17,14 +17,19 @@ type PoolInput = Readonly<{
   songs: readonly Song[];
   preferredGenres: readonly GenreId[];
   discoveries: readonly Discovery[];
+  /** Set when the visitor picks the genre; left out for a surprise. */
+  genre?: GenreId;
 }>;
 
-/** Songs outside the user's genres. Repeats are allowed only after everything was heard. */
-export const candidatePool = ({ songs, preferredGenres, discoveries }: PoolInput): readonly Song[] => {
-  const outsideComfortZone = songs.filter((song) => !preferredGenres.includes(song.genre));
+/**
+ * Songs of the picked genre, or a surprise from outside the user's genres.
+ * Repeats are allowed only after everything was heard.
+ */
+export const candidatePool = ({ songs, preferredGenres, discoveries, genre }: PoolInput): readonly Song[] => {
+  const inReach = songs.filter((song) => (genre ? song.genre === genre : !preferredGenres.includes(song.genre)));
   const heard = discoveries.map((discovery) => discovery.songId);
-  const unheard = outsideComfortZone.filter((song) => !heard.includes(song.id));
-  return unheard.length > 0 ? unheard : outsideComfortZone;
+  const unheard = inReach.filter((song) => !heard.includes(song.id));
+  return unheard.length > 0 ? unheard : inReach;
 };
 
 const LESSER_KNOWN_LIMIT = 5000;

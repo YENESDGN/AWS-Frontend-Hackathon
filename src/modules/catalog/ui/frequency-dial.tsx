@@ -1,24 +1,10 @@
 import { Volume2, VolumeX } from "lucide-react";
-import { useRef, useState } from "react";
-import { GENRES, type GenreId } from "@/shared/music/vocabulary";
+import type { GenreId } from "@/shared/music/vocabulary";
 import { Button } from "@/shared/ui/button";
 import { Vinyl } from "@/shared/ui/vinyl";
 import { useRadioSound, type RadioLink } from "../hooks/use-radio-sound";
-
-/** "Tümü" sits in the middle, so the knob starts centred and tunes both ways. */
-const STATIONS = [
-  ...GENRES.slice(0, GENRES.length / 2),
-  { id: undefined, label: "Tümü" },
-  ...GENRES.slice(GENRES.length / 2),
-];
-
-const LAST = STATIONS.length - 1;
-
-const frequencyOf = (position: number): string => (88 + position * 2.5).toFixed(1);
-
-// Turbulence noise, shown while the needle is between two stations.
-const STATIC =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .45' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E\")";
+import { useTuner } from "../hooks/use-tuner";
+import { frequencyOf, LAST_STATION, STATIONS } from "../model/stations";
 
 const THUMB = "[&::-webkit-slider-thumb]:size-20 [&::-webkit-slider-thumb]:appearance-none [&::-moz-range-thumb]:size-20";
 
@@ -30,103 +16,87 @@ type FrequencyDialProps = Readonly<{
 
 /** Genre filter drawn as a radio: drag the knob, the scale slides under the needle. */
 export function FrequencyDial({ value, onChange, ...link }: FrequencyDialProps) {
-  const selected = STATIONS.findIndex(({ id }) => id === value);
-  const [drag, setDrag] = useState<number | null>(null);
-  const isHeld = useRef(false);
-  const hasMoved = useRef(false);
   const sound = useRadioSound(link);
-  const position = drag ?? selected;
-  /** 0 on a station, 1 exactly between two. */
-  const noise = Math.abs(position - Math.round(position)) * 2;
-
-  const tune = (next: number) => {
-    // Arrow keys move the input by a tiny step: treat any such nudge as "next station".
-    const isNudge = !isHeld.current && Math.abs(next - selected) < 1;
-    const target = isNudge ? selected + Math.sign(next - selected) : Math.round(next);
-    setDrag(isHeld.current ? next : null);
-    onChange(STATIONS[target].id);
-    if (isHeld.current) {
-      hasMoved.current = true;
-      sound.hiss(0.25 + Math.abs(next - target) * 1.5, next);
-    } else if (target !== selected) {
-      sound.play(STATIONS[target].id);
-    }
-  };
-
-  const release = () => {
-    isHeld.current = false;
-    setDrag(null);
-    if (hasMoved.current) sound.play(value);
-    hasMoved.current = false;
-  };
+  const { position, station, noise, isDragging, tune, grab, release } = useTuner({
+    genre: value,
+    onChange,
+    onStatic: sound.hiss,
+    onArrive: sound.play,
+  });
 
   return (
-    <section aria-label="Frekans ayarı" className="mx-auto w-full max-w-2xl">
-      <div className="relative overflow-hidden rounded-2xl bg-wine pt-4 pb-3 shadow-[0_24px_60px_-24px_var(--color-wine)]">
-        <p aria-hidden="true" className="text-center" style={{ filter: `blur(${noise * 2}px)` }}>
-          <span className="font-display text-5xl font-semibold tabular-nums">{frequencyOf(position)}</span>
-          <span className="ml-1 text-sm">MHz</span>
-          <span className="block font-display text-2xl">{STATIONS[Math.round(position)].label}</span>
+    <section aria-label="Frekans ayarı" className="w-full">
+      {/* The scale is printed on torn orange paper, as on the landing page. */}
+      <div className="relative -rotate-1 overflow-hidden rounded-[3px] bg-ember pt-3 pb-3 text-ground lg:pt-5 shadow-[0_10px_30px_#0008]">
+        <div aria-hidden="true" className="halftone absolute inset-0 opacity-25 [mask-image:linear-gradient(115deg,black,transparent_35%_65%,black)]" />
+        <p
+          aria-hidden="true"
+          className="relative flex items-baseline justify-center gap-3 lg:flex-col lg:items-center lg:gap-0"
+          style={{ filter: `blur(${noise * 2}px)` }}
+        >
+          <span className="font-display text-5xl leading-tight font-bold tracking-tight tabular-nums lg:text-6xl">
+            {frequencyOf(position)}
+            <span className="ml-1 font-mono text-sm tracking-normal">MHz</span>
+          </span>
+          <span className="-rotate-3 font-hand text-4xl leading-none font-bold">{station.label}</span>
         </p>
 
-        <div aria-hidden="true" className="relative mt-3 h-14">
+        <div aria-hidden="true" className="relative mt-2 h-14 lg:mt-4">
           <div
-            className={`absolute left-1/2 flex ${drag === null ? "transition-transform intent-continuity" : ""}`}
+            className={`absolute left-1/2 flex ${isDragging ? "" : "transition-transform intent-continuity"}`}
             style={{ transform: `translateX(${-6 * position - 3}rem)` }}
           >
-            {STATIONS.map((station, index) => (
-              <div key={station.label} className="flex w-24 shrink-0 flex-col items-center gap-1">
-                <span className="text-xs tabular-nums">{frequencyOf(index)}</span>
-                <span className="h-4 w-full bg-[repeating-linear-gradient(90deg,var(--color-ink)_0_1px,transparent_1px_12px)] opacity-40" />
-                <span className="text-xs font-semibold">{station.label}</span>
+            {STATIONS.map(({ label }, index) => (
+              <div key={label} className="flex w-24 shrink-0 flex-col items-center gap-1">
+                <span className="font-mono text-xs font-bold tabular-nums">{frequencyOf(index)}</span>
+                <span className="h-4 w-full bg-[repeating-linear-gradient(90deg,var(--color-ground)_0_1.5px,transparent_1.5px_12px)]" />
+                <span className="font-display text-xs font-bold">{label}</span>
               </div>
             ))}
           </div>
-          <span className="absolute inset-y-4 left-1/2 w-0.5 -translate-x-1/2 bg-ink" />
+          <span className="absolute top-4 left-1/2 h-6 w-1 -translate-x-1/2 bg-acid shadow-[0_0_0_2px_var(--color-ground)]" />
         </div>
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 mix-blend-screen"
-          style={{ backgroundImage: STATIC, backgroundPosition: `${position * 97}px 0`, opacity: noise * 0.3 }}
+          className="texture-static pointer-events-none absolute inset-0 mix-blend-screen"
+          style={{ backgroundPosition: `${position * 97}px 0`, opacity: noise * 0.45 }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-r from-wine via-transparent to-wine"
+          className="pointer-events-none absolute inset-0 bg-linear-to-r from-ember via-transparent to-ember"
         />
       </div>
 
-      <div className="relative mt-4 h-20">
-        <span aria-hidden="true" className="absolute inset-x-10 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-ink/20" />
-        <input
-          type="range"
-          min={0}
-          max={LAST}
-          step={0.01}
-          value={position}
-          aria-label="Frekans"
-          aria-valuetext={`${frequencyOf(position)} MHz, ${STATIONS[Math.round(position)].label}`}
-          onPointerDown={() => (isHeld.current = true)}
-          onPointerUp={release}
-          onPointerCancel={release}
-          onChange={(event) => tune(Number(event.target.value))}
-          className={`peer absolute inset-0 z-10 w-full cursor-grab touch-pan-y appearance-none opacity-0 active:cursor-grabbing ${THUMB}`}
-        />
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute top-0 size-20 rounded-full peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-active:scale-105 ${drag === null ? "transition-[left,scale] intent-continuity" : ""}`}
-          style={{ left: `calc((100% - 5rem) * ${position / LAST})` }}
-        >
-          <span className="block size-full" style={{ rotate: `${(position - LAST / 2) * 90}deg` }}>
-            <Vinyl className="size-full drop-shadow-lg" labelClassName="fill-accent" />
+      <div className="mt-2 flex items-center gap-4">
+        <div className="relative h-20 flex-1">
+          <span aria-hidden="true" className="absolute inset-x-10 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-ink/30" />
+          <input
+            type="range"
+            min={0}
+            max={LAST_STATION}
+            step={0.01}
+            value={position}
+            aria-label="Frekans"
+            aria-valuetext={`${frequencyOf(position)} MHz, ${station.label}`}
+            onPointerDown={grab}
+            onPointerUp={release}
+            onPointerCancel={release}
+            onChange={(event) => tune(Number(event.target.value))}
+            className={`peer absolute inset-0 z-10 w-full cursor-grab touch-pan-y appearance-none opacity-0 active:cursor-grabbing ${THUMB}`}
+          />
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-0 size-20 rounded-full peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white peer-active:scale-105 ${isDragging ? "" : "transition-[left,scale] intent-continuity"}`}
+            style={{ left: `calc((100% - 5rem) * ${position / LAST_STATION})` }}
+          >
+            <span className="block size-full" style={{ rotate: `${(position - LAST_STATION / 2) * 90}deg` }}>
+              <Vinyl className="size-full drop-shadow-lg" labelClassName="fill-acid" />
+            </span>
           </span>
-        </span>
-      </div>
-      <div className="mt-2 flex flex-col items-center gap-2">
-        <p className="text-center text-sm text-muted">Plağı sağa sola sürükle ya da ok tuşlarını kullan.</p>
-        <Button onClick={sound.toggleMuted}>
-          {sound.isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-          {sound.isMuted ? "Radyo sesi kapalı" : "Radyo sesi açık"}
+        </div>
+        <Button aria-label={sound.isMuted ? "Radyo sesini aç" : "Radyo sesini kapat"} onClick={sound.toggleMuted}>
+          {sound.isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
         </Button>
       </div>
     </section>

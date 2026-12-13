@@ -11,12 +11,12 @@ type SelectFieldProps<Id extends string> = Readonly<{
 
 export function SelectField<Id extends string>({ label, anyLabel, options, value, onChange }: SelectFieldProps<Id>) {
   return (
-    <label className="flex min-w-0 flex-col gap-1 text-sm text-muted">
+    <label className="flex min-w-0 flex-col gap-1 font-mono text-sm font-bold">
       {label}
       <select
         value={value ?? ""}
         onChange={(event) => onChange(options.find(({ id }) => id === event.target.value)?.id)}
-        className="min-h-11 rounded-lg border border-ink/25 bg-panel px-3 text-base text-ink"
+        className="min-h-11 rounded-[3px] border border-ink/40 bg-panel px-3 font-sans text-base font-normal text-ink"
       >
         <option value="">{anyLabel}</option>
         {options.map((option) => (

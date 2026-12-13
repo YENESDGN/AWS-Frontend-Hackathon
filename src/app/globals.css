@@ -1,36 +1,72 @@
 @import "tailwindcss";
 @import "../shared/motion/motion.css";
 
-/* Palette from docs/KONSEPT.md. Wine is a fill only, never text or icon colour. */
+/*
+ * The gig-poster palette of the landing page.
+ * acid: actions and selection, always with ground text. flame: handwriting on dark.
+ * ember: torn paper and print shadow. rust: the only orange that is readable on paper.
+ */
 @theme {
-  --color-ground: #100c0e;
-  --color-panel: #23191e;
-  --color-ink: #efe1d3;
-  --color-muted: #a69a9e;
-  --color-accent: #cb9ba8;
-  --color-wine: #872c42;
+  --color-ground: #100d16;
+  --color-panel: #20162b;
+  --color-ink: #fff1d3;
+  --color-muted: #c6b8ab;
+  --color-acid: #e2ff60;
+  --color-flame: #ff8a52;
+  --color-ember: #f46428;
+  --color-rust: #a5360c;
+  --color-paper: #f5e7c6;
+  --color-tape: #e7d7b5;
+  --color-teal: #1d4542;
+  --color-navy: #162c40;
 }
 
 /* The variables come from next/font in layout.tsx. */
 @theme inline {
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-besley), ui-serif, Georgia, serif;
+  --font-display: var(--font-oswald), ui-sans-serif, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-mono: "Courier New", ui-monospace, monospace;
 }
 
 @layer base {
   :root {
+    /* Cut-out shapes, shared with the landing page. */
+    --shape-brush: polygon(0 46%, 25% 8%, 90% 0, 100% 29%, 47% 48%, 78% 79%, 17% 65%, 4% 99%, 9% 63%);
+    --shape-tape: polygon(0 3%, 100% 0, 98% 15%, 100% 30%, 98% 65%, 100% 100%, 0 97%, 2% 70%, 0 52%, 2% 36%);
+    --shape-torn: polygon(0 0, 100% 0, 98% 3%, 99% 5%, 97% 6%, 98% 9%, 96% 10%, 95% 18%, 93% 20%, 94% 22%, 91% 27%, 92% 32%, 88% 37%, 89% 40%, 86% 47%, 87% 49%, 85% 54%, 85% 58%, 82% 67%, 83% 68%, 80% 71%, 81% 73%, 78% 77%, 79% 81%, 75% 86%, 76% 88%, 71% 100%, 0 100%);
+
     color-scheme: dark;
-    accent-color: var(--color-accent);
-    scrollbar-color: var(--color-wine) var(--color-ground);
+    accent-color: var(--color-acid);
+    scrollbar-color: var(--color-ember) var(--color-ground);
+  }
+
+  /* Height of the phone tab bar. The mini player sits on top of it. */
+  body:has([data-tab-bar]) {
+    --tab-bar: 4rem;
+
+    @variant md {
+      --tab-bar: 0px;
+    }
   }
 
   body {
     min-height: 100dvh;
     background-color: var(--color-ground);
-    /* Light grain, part of the vintage sleeve identity. */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
     color: var(--color-ink);
     font-family: var(--font-sans);
+  }
+
+  /* Night sky and paper grain. Fixed, so long pages scroll over it. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='175' height='175'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.67' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.1' d='M0 0h175v175H0z'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 12% 70%, var(--color-teal), transparent 58%),
+      radial-gradient(ellipse at 78% 10%, var(--color-navy), transparent 52%);
   }
 
   h1,
@@ -40,12 +76,67 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 3px solid white;
+    outline-offset: 3px;
   }
 
   ::selection {
-    background-color: var(--color-wine);
-    color: var(--color-ink);
+    background-color: var(--color-acid);
+    color: var(--color-ground);
   }
+}
+
+/* Halftone print, dots in the text colour. */
+@utility halftone {
+  background-image: radial-gradient(currentColor 1px, transparent 1.5px);
+  background-size: 5px 5px;
+}
+
+/* Second, misaligned ink pass behind poster headlines. */
+@utility misprint {
+  text-shadow:
+    2px 2px #1b0a20,
+    3px 3px #ed632188;
+}
+
+/* Dashed seam of stickers and labels. Keyboard focus replaces it with a solid ring. */
+@utility stitched {
+  outline: 1.5px dashed currentColor;
+  outline-offset: -5px;
+
+  &:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+  }
+}
+
+/* Brush stroke under handwriting. */
+@utility brush {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 3%;
+    bottom: -5%;
+    width: 95%;
+    height: 9%;
+    background: currentColor;
+    clip-path: var(--shape-brush);
+  }
+}
+
+/* Strip of masking tape with torn ends. */
+@utility tape {
+  clip-path: var(--shape-tape);
+}
+
+/* Sheet torn off along its right side. */
+@utility torn {
+  clip-path: var(--shape-torn);
+}
+
+/* Radio static: turbulence noise, shown between two stations. */
+@utility texture-static {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .45' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
 }

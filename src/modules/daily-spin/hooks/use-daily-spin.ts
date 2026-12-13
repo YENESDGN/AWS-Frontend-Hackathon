@@ -31,8 +31,8 @@ export type DiscoveredSong = Readonly<{ day: DayKey; song: Song; artist: Artist 
 
 export type SpinStatus =
   | Readonly<{ kind: "loading" }>
-  | Readonly<{ kind: "ready" }>
-  | Readonly<{ kind: "empty" }>
+  /** `canSurprise` is false when the profile already covers every genre. */
+  | Readonly<{ kind: "ready"; canSurprise: boolean }>
   | Readonly<{ kind: "completed"; discovery: DiscoveredSong }>;
 
 const withDetails = ({ songId, day }: Discovery): readonly DiscoveredSong[] => {
@@ -42,12 +42,13 @@ const withDetails = ({ songId, day }: Discovery): readonly DiscoveredSong[] => {
 };
 
 /** The only random step. Called from the spin action, never while rendering. */
-const drawSong = (state: SpinState, preferredGenres: readonly GenreId[]): Song | undefined =>
+const drawSong = (state: SpinState, preferredGenres: readonly GenreId[], genre?: GenreId): Song | undefined =>
   pickDailySong({
     songs,
     artists,
     preferredGenres,
     discoveries: state.discoveries,
+    genre,
     roll: Math.random(),
   });
 
@@ -66,17 +67,21 @@ export function useDailySpin() {
     const discovery = history.find((item) => item.day === day);
     if (discovery) return { kind: "completed", discovery };
     const pool = candidatePool({ songs, preferredGenres, discoveries: state.discoveries });
-    return pool.length > 0 ? { kind: "ready" } : { kind: "empty" };
+    return { kind: "ready", canSurprise: pool.length > 0 };
   };
 
-  /** Picks and stores today's song. The vinyl animation runs while the result is already known. */
-  const spin = (): boolean => {
-    if (!day || findDiscovery(state, day)) return false;
-    const song = drawSong(state, preferredGenres);
-    if (!song) return false;
-    return update((current) =>
+  /**
+   * Picks and stores today's song, from one genre or as a surprise. Returns it at once, so the
+   * record can turn towards it; undefined when there is nothing to pick or it cannot be stored.
+   */
+  const spin = (genre?: GenreId): Song | undefined => {
+    if (!day || findDiscovery(state, day)) return undefined;
+    const song = drawSong(state, preferredGenres, genre);
+    if (!song) return undefined;
+    const isStored = update((current) =>
       recordDiscovery({ songId: song.id, day })(keepKnownSongs(current, songs)),
     );
+    return isStored ? song : undefined;
   };
 
   return { status: getStatus(), history, spin, skipToNextDay: () => update(skipToNextDay) };

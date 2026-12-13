@@ -31,3 +31,5 @@ export function useBandBoard(filter: ListingFilter) {
     toggleSaved: (id: string) => saved.update(toggle(id)),
   };
 }
+
+export type BandBoard = ReturnType<typeof useBandBoard>;
