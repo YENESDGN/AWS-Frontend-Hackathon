@@ -6,6 +6,7 @@ import { usePlayer } from "@/modules/player";
 import { useLibrary } from "@/modules/profile";
 import { CITIES, type CityId, type GenreId } from "@/shared/music/vocabulary";
 import { Button } from "@/shared/ui/button";
+import { EmptyState } from "@/shared/ui/empty-state";
 import { SelectField } from "@/shared/ui/select-field";
 import { useShuffleSeed } from "../hooks/use-shuffle-seed";
 import { buildFeed, type FeedItem, type FeedOrder } from "../model/feed";
@@ -98,13 +99,7 @@ export function DiscoverPage() {
       </p>
 
       {items?.length === 0 ? (
-        <div className="flex flex-col items-start gap-3 rounded-xl border border-ink/15 bg-panel p-6">
-          <p className="font-display text-xl">Bu frekansta ses yok.</p>
-          <p className="text-sm text-muted">Başka bir tür veya şehir dene.</p>
-          <Button variant="solid" onClick={clearFilters}>
-            Filtreleri temizle
-          </Button>
-        </div>
+        <EmptyState title="Bu frekansta ses yok." hint="Başka bir tür veya şehir dene." onClear={clearFilters} />
       ) : (
         <ul className="grid gap-3 @2xl:grid-cols-2">
           {items

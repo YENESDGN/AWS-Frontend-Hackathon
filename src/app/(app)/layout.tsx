@@ -1,7 +1,10 @@
 import { AppHeader } from "@/shared/ui/app-header";
 
 // Only finished pages are listed. Add a line here when a page ships.
-const NAV_ITEMS = [{ href: "/kesfet", label: "Keşfet" }] as const;
+const NAV_ITEMS = [
+  { href: "/kesfet", label: "Keşfet" },
+  { href: "/grup-bul", label: "Grup Bul" },
+] as const;
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (

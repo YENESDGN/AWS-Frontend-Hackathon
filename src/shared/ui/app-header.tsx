@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Vinyl } from "./vinyl";
 
-type NavItem = Readonly<{ href: "/kesfet"; label: string }>;
+type NavItem = Readonly<{ href: string; label: string }>;
 
 export function AppHeader({ items }: { items: readonly NavItem[] }) {
   const pathname = usePathname();

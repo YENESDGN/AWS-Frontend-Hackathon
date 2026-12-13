@@ -12,8 +12,8 @@ Otomatik yüklenen tek dosya budur. Aşağıdaki dosyaları yalnızca iş gerekt
 
 - Hazır: iskelet, denetimler, CI, logic katmanı (`catalog`, `profile`, `daily-spin`, `match`) ve testleri. Logic `main`'de, ekip arkadaşı `development`'ta çalışıyor.
 - İş bölümü: Discover, Band Finder, Communities, Duets, Music Player ve ortak temel YENESDGN'de.
-- Arayüz: `/kesfet` ve mini oynatıcı (`player`) hazır, ortak temel `shared/ui` içinde. Yok: landing page, `band-finder`, `duet`, `community`.
-- Sıradaki: `PLAN.md` Faz 3 (Band Finder). Faz onaysız kapanmaz, sonraki faza onaysız geçilmez.
+- Arayüz: `/kesfet`, `/grup-bul` ve mini oynatıcı hazır, ortak temel `shared/ui` içinde. Yok: landing page, `duet`, `community`.
+- Sıradaki: `PLAN.md` Faz 4 (Duets backtrack). Arayüz şimdilik basit, önce mantık. Faz onaysız kapanmaz, sonraki faza onaysız geçilmez.
 - Paralel: boş iskeletle AWS deploy denemesi, henüz yapılmadı.
 - Ekipten bekleniyor: referans görsel, AWS hesabı, teslim saati teyidi (15:05 civarı görünüyor).
 

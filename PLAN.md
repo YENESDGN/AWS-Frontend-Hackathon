@@ -143,7 +143,7 @@ Değerlendirme üç satırla biter: ne çalışıyor, ne eksik kaldı, sonraki f
 | 0 | Tamam | Token'lar, yazı tipi, düğme, seçim alanı, plak, menü, `intent-state` hazır. AWS yayını denenmedi |
 | 1 | Tamam | `/kesfet`: ortada sürüklenen radyo düğmeli ve sesli frekans ayarı, arama, şehir, karışık akış, kaydet ve takip. Değişen: sanatçı ve şarkılar tek rastgele akışta, radar ve yeni çıkanlar sıralama seçeneği. Tarayıcıda 320-1280 piksel denendi |
 | 2 | Tamam | Mini oynatıcı, `Dinle` düğmeleri, türe göre 20 sn demo döngüleri (`npm run audio`), `intent-state`. Şarkı çalarken frekans ayarlanırsa şarkı durur ve sonra devam eder. Ses kulakla ve gerçek telefonda denenmedi |
-| 3 | Başlamadı | |
+| 3 | Tamam | `/grup-bul`: 8 demo ilan, dört filtre, `scoreMatch` ile uyum, boş koltuklu kadro, katılım isteği ve ilan kaydetme. İlan oluşturma yapılmadı. Gerçek telefonda denenmedi |
 | 4 | Başlamadı | |
 | 5 | Başlamadı | |
 | 6 | Başlamadı | |
